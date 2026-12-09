@@ -1,0 +1,23 @@
+{
+  "name": "@payani/i18n",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node scripts/check.mjs"
+  },
+  "peerDependencies": {
+    "i18next": "*",
+    "react-i18next": "*"
+  },
+  "devDependencies": {
+    "i18next": "^27.2.11",
+    "react-i18next": "^18.0.3",
+    "react": "19.2.3",
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3"
+  }
+}

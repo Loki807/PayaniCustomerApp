@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+packages/api/openapi/
+packages/api/src/generated/
+apps/*/ios
+apps/*/android
+.expo/
