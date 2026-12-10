@@ -24,6 +24,12 @@ export const DaysOfWeek = {
 } as const;
 export type DaysOfWeek = (typeof DaysOfWeek)[keyof typeof DaysOfWeek];
 
+export const DevicePlatform = {
+  Android: 1,
+  Ios: 2,
+} as const;
+export type DevicePlatform = (typeof DevicePlatform)[keyof typeof DevicePlatform];
+
 export const Gender = {
   Unspecified: 0,
   Female: 1,
@@ -49,6 +55,13 @@ export const InventoryStatus = {
 } as const;
 export type InventoryStatus = (typeof InventoryStatus)[keyof typeof InventoryStatus];
 
+export const Language = {
+  English: 1,
+  Tamil: 2,
+  Sinhala: 3,
+} as const;
+export type Language = (typeof Language)[keyof typeof Language];
+
 export const LedgerEntryType = {
   Fare: 1,
   Commission: 2,
@@ -59,12 +72,27 @@ export const LedgerEntryType = {
 } as const;
 export type LedgerEntryType = (typeof LedgerEntryType)[keyof typeof LedgerEntryType];
 
+export const MessageStatus = {
+  Queued: 1,
+  Sent: 2,
+  Delivered: 3,
+  Failed: 4,
+} as const;
+export type MessageStatus = (typeof MessageStatus)[keyof typeof MessageStatus];
+
 export const MyBookingsScope = {
   Upcoming: 1,
   Past: 2,
   All: 3,
 } as const;
 export type MyBookingsScope = (typeof MyBookingsScope)[keyof typeof MyBookingsScope];
+
+export const NotificationChannel = {
+  Sms: 1,
+  Push: 2,
+  Email: 3,
+} as const;
+export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel];
 
 export const PassengerGender = {
   Unspecified: 0,

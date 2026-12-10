@@ -120,6 +120,20 @@ pnpm --filter @payani/driver start:dev-client
 Allow location _all the time_ when asked. Positions are sent every 10 to 15 seconds in batches; when the phone is
 offline they wait (up to 1,000) and go out when the connection is back.
 
+### Push notifications
+
+After sign-in both apps register the phone's Expo push token with Notification Service (in the app's language,
+again whenever the language changes) and remove it on sign-out. The customer app gets booking confirmed or
+cancelled, trip reminder, "your trip has started" (tap opens the live map) and "new quote" (tap opens the hire
+request) pushes. Pushes need:
+
+- a development or store build: Expo Go on Android cannot receive pushes (Expo Go on iOS can);
+- an EAS project id: run `eas init` once in `apps/customer` and `apps/driver` (it adds `extra.eas.projectId`);
+- for Android, Firebase credentials in the Expo project: create a Firebase project, add the Android apps
+  `lk.payani.customer` and `lk.payani.driver`, then upload the FCM V1 service account key with `eas credentials`.
+
+Without these the apps simply skip registration and everything else works. SMS and e-mail need no app setup.
+
 Cash payment shows only when an admin turns it on in the admin panel (Payment settings) and the booking is under
 the cash limit set there.
 
@@ -152,12 +166,12 @@ PAYANI_API_URL=http://localhost:5100 pnpm --filter @payani/api test:live
 ## When the backend API changes
 
 ```bash
-pnpm --filter @payani/api download   # saves Identity, Trip, Booking, Payment and Tracking OpenAPI docs (5101, 5103-5106)
+pnpm --filter @payani/api download   # saves Identity, Trip, Booking, Payment, Tracking and Notification OpenAPI docs (5101, 5103-5107)
 pnpm api:generate                    # regenerates packages/api/src/generated
 pnpm typecheck                       # shows every screen the change touches
 ```
 
-Other service addresses: `IDENTITY_URL`, `TRIP_URL`, `BOOKING_URL`, `PAYMENT_URL`, `TRACKING_URL`. Admin, simulator
+Other service addresses: `IDENTITY_URL`, `TRIP_URL`, `BOOKING_URL`, `PAYMENT_URL`, `TRACKING_URL`, `NOTIFICATION_URL`. Admin, simulator
 and webhook endpoints are left out of the client; customer, owner and driver endpoints are kept (types only, so they
 add nothing to the app bundles). Live tracking uses the SignalR hub `/hubs/tracking` through the gateway
 (`watchTrip` in `packages/api`).

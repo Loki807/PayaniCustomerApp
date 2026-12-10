@@ -3,6 +3,7 @@ import createClient, { type Client } from 'openapi-fetch';
 import { ApiError, networkError, toApiError } from './errors';
 import type { paths as BookingPaths } from './generated/booking';
 import type { components as IdentityComponents, paths as IdentityPaths } from './generated/identity';
+import type { paths as NotificationPaths } from './generated/notification';
 import type { paths as PaymentPaths } from './generated/payment';
 import type { paths as TrackingPaths } from './generated/tracking';
 import type { paths as TripPaths } from './generated/trip';
@@ -29,6 +30,7 @@ export interface PayaniApi {
   booking: Client<BookingPaths>;
   payment: Client<PaymentPaths>;
   tracking: Client<TrackingPaths>;
+  notification: Client<NotificationPaths>;
   /** The gateway address without a trailing slash, for the live-tracking hub. */
   baseUrl: string;
   /** A current access token (refreshed first when it is about to expire), or null when signed out. */
@@ -165,6 +167,7 @@ export function createPayaniApi(options: PayaniApiOptions): PayaniApi {
     booking: createClient<BookingPaths>(clientOptions),
     payment: createClient<PaymentPaths>(clientOptions),
     tracking: createClient<TrackingPaths>(clientOptions),
+    notification: createClient<NotificationPaths>(clientOptions),
     baseUrl,
     accessToken,
     refresh,

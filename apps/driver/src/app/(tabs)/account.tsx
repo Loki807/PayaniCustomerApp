@@ -1,5 +1,5 @@
 import { languages, type LanguageCode } from '@payani/i18n';
-import { displayPhone, errorMessage } from '@payani/core';
+import { displayPhone, errorMessage, unregisterPush } from '@payani/core';
 import { Button, Card, colors, OptionList, Screen, Text } from '@payani/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { api } from '@/lib/api';
 import { stopTripGps } from '@/lib/gps';
+import { pushOptions } from '@/lib/push';
 import { isOwner } from '@/lib/roles';
 import { useLanguage } from '@/lib/use-language';
 import { useSession } from '@/stores/session';
@@ -67,6 +68,7 @@ function SignOut() {
       await stopTripGps();
       const tokens = useSession.getState().tokens;
       if (tokens) {
+        await unregisterPush(pushOptions).catch(() => undefined);
         await api.identity
           .POST('/api/identity/auth/logout', {
             body: { refreshToken: tokens.refreshToken, allDevices: false },
