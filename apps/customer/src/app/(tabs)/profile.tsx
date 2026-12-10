@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { unwrap } from '@payani/api';
+import { unregisterPush } from '@payani/core';
 import { languages, type LanguageCode } from '@payani/i18n';
 import { Button, Card, colors, LoadingView, OptionList, Screen, spacing, Text, TextField } from '@payani/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -12,6 +13,7 @@ import { z } from 'zod';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { displayPhone } from '@/lib/phone';
+import { pushOptions } from '@/lib/push';
 import { queryClient as sharedClient, queryKeys } from '@/lib/query';
 import { useLanguage } from '@/lib/use-language';
 import { useSession } from '@/stores/session';
@@ -197,6 +199,7 @@ function SignOut() {
     mutationFn: async () => {
       const tokens = useSession.getState().tokens;
       if (tokens) {
+        await unregisterPush(pushOptions).catch(() => undefined);
         await api.identity
           .POST('/api/identity/auth/logout', {
             body: { refreshToken: tokens.refreshToken, allDevices: false },

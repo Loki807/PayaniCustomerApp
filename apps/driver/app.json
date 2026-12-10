@@ -54,6 +54,13 @@
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#047857",
+          "defaultChannel": "default"
+        }
       ]
     ],
     "experiments": {

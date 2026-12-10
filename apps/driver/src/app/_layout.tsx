@@ -1,4 +1,5 @@
 import 'intl-pluralrules';
+import { showPushesInForeground, usePushRegistration } from '@payani/core';
 import { initI18n, isLanguage, pickLanguage } from '@payani/i18n';
 import { colors } from '@payani/ui';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -13,12 +14,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Importing gps defines the background GPS task when the bundle loads, as the OS may start the app only to run it.
 import { restoreTripGps } from '@/lib/gps';
+import { pushOptions } from '@/lib/push';
 import { queryClient } from '@/lib/query';
 import { canUseDriverApp } from '@/lib/roles';
 import { storage, storageKeys } from '@/lib/storage';
 import { useSession } from '@/stores/session';
 
 void SplashScreen.preventAutoHideAsync();
+showPushesInForeground();
 
 async function start(): Promise<void> {
   const saved = await storage.get(storageKeys.language);
@@ -57,8 +60,9 @@ export default function RootLayout() {
 }
 
 function AppStack() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const allowed = useSession((state) => state.status === 'signedIn' && canUseDriverApp(state.user));
+  usePushRegistration({ ...pushOptions, session: useSession, language: i18n.language });
   return (
     <Stack
       screenOptions={{
