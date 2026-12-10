@@ -1,0 +1,5126 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Payani Trip API",
+    "description": "Stops, routes, trip search, owner schedules and trips, and the admin catalogue and pricing.",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/trip/admin/stops": {
+      "get": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "getAdminStops",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/StopType"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminStopResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminStops",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStopRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/stops/{stopId}": {
+      "get": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "getAdminStopsByStopId",
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "putAdminStopsByStopId",
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStopRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/stops/{stopId}/activate": {
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminStopsByStopIdActivate",
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/stops/{stopId}/deactivate": {
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminStopsByStopIdDeactivate",
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/stops/{stopId}/pickup-points": {
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminStopsByStopIdPickupPoints",
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickupPointRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/stops/{stopId}/pickup-points/{pickupPointId}": {
+      "put": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "putAdminStopsByStopIdPickupPointsByPickupPointId",
+        "parameters": [
+          {
+            "name": "stopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "pickupPointId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickupPointRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStopResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/routes": {
+      "get": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "getAdminRoutes",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminRouteListItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "summary": "Create a route with its stops in travel order (first = origin, last = destination)",
+        "operationId": "postAdminRoutes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/routes/{routeId}": {
+      "get": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "getAdminRoutesByRouteId",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "putAdminRoutesByRouteId",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/routes/{routeId}/stops": {
+      "put": {
+        "tags": [
+          "Admin: network"
+        ],
+        "summary": "Replace the route's stops",
+        "operationId": "putAdminRoutesByRouteIdStops",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplaceRouteStopsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/routes/{routeId}/activate": {
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminRoutesByRouteIdActivate",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/routes/{routeId}/deactivate": {
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminRoutesByRouteIdDeactivate",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/seat-layouts": {
+      "get": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "getAdminSeatLayouts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeatLayoutResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "postAdminSeatLayouts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSeatLayoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeatLayoutResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/seat-layouts/{layoutId}": {
+      "get": {
+        "tags": [
+          "Admin: network"
+        ],
+        "operationId": "getAdminSeatLayoutsByLayoutId",
+        "parameters": [
+          {
+            "name": "layoutId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeatLayoutResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/summary": {
+      "get": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "summary": "Counts for the dashboard",
+        "operationId": "getAdminSummary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripAdminSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/operators": {
+      "get": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "getAdminOperators",
+        "parameters": [
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OperatorResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/schedules": {
+      "get": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "getAdminSchedules",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "routeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfScheduleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/schedules/{scheduleId}/deactivate": {
+      "post": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "postAdminSchedulesByScheduleIdDeactivate",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/trips": {
+      "get": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "getAdminTrips",
+        "parameters": [
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TripStatus"
+            }
+          },
+          {
+            "name": "routeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ownerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "scheduleId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfTripListItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/trips/{tripId}": {
+      "get": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "getAdminTripsByTripId",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/trips/{tripId}/cancel": {
+      "post": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "summary": "Cancel a trip (passengers are told and refunded in full)",
+        "operationId": "postAdminTripsByTripIdCancel",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/trips/generate": {
+      "post": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "summary": "Generate trips now (the nightly job does this for the next 30 days)",
+        "operationId": "postAdminTripsGenerate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateTripsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateTripsResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/transfer-rates": {
+      "get": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "getAdminTransferRates",
+        "parameters": [
+          {
+            "name": "airportStopId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ownerId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransferRateResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/transfer-rates/{rateId}/activate": {
+      "post": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "postAdminTransferRatesByRateIdActivate",
+        "parameters": [
+          {
+            "name": "rateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/transfer-rates/{rateId}/deactivate": {
+      "post": {
+        "tags": [
+          "Admin: operations"
+        ],
+        "operationId": "postAdminTransferRatesByRateIdDeactivate",
+        "parameters": [
+          {
+            "name": "rateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/pricing-rules": {
+      "get": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "getAdminPricingRules",
+        "parameters": [
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PricingRuleResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "summary": "Seasonal price change, applied to trips generated from now on",
+        "operationId": "postAdminPricingRules",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePricingRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingRuleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/pricing-rules/{ruleId}/deactivate": {
+      "post": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "postAdminPricingRulesByRuleIdDeactivate",
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingRuleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/booking-fees": {
+      "get": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "getAdminBookingFees",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingFeeResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "postAdminBookingFees",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBookingFeeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingFeeResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/cancellation-policies": {
+      "get": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "getAdminCancellationPolicies",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CancellationPolicyResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "postAdminCancellationPolicies",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCancellationPolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationPolicyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/admin/cancellation-policies/{policyId}/make-default": {
+      "post": {
+        "tags": [
+          "Admin: pricing"
+        ],
+        "operationId": "postAdminCancellationPoliciesByPolicyIdMakeDefault",
+        "parameters": [
+          {
+            "name": "policyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationPolicyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/transfers": {
+      "get": {
+        "tags": [
+          "Airport transfers"
+        ],
+        "summary": "Fixed-price airport transfers from an airport, cheapest first",
+        "operationId": "getTransfers",
+        "parameters": [
+          {
+            "name": "airportStopId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "destinationStopId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "passengers",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransferOption"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/transfer-rates": {
+      "get": {
+        "tags": [
+          "Owner: airport transfers"
+        ],
+        "operationId": "getOwnerTransferRates",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransferRateResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Owner: airport transfers"
+        ],
+        "operationId": "postOwnerTransferRates",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransferRateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/transfer-rates/{rateId}/price": {
+      "post": {
+        "tags": [
+          "Owner: airport transfers"
+        ],
+        "operationId": "postOwnerTransferRatesByRateIdPrice",
+        "parameters": [
+          {
+            "name": "rateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePriceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/transfer-rates/{rateId}/activate": {
+      "post": {
+        "tags": [
+          "Owner: airport transfers"
+        ],
+        "operationId": "postOwnerTransferRatesByRateIdActivate",
+        "parameters": [
+          {
+            "name": "rateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/transfer-rates/{rateId}/deactivate": {
+      "post": {
+        "tags": [
+          "Owner: airport transfers"
+        ],
+        "operationId": "postOwnerTransferRatesByRateIdDeactivate",
+        "parameters": [
+          {
+            "name": "rateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/fleet": {
+      "get": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "summary": "My approved vehicles and drivers, as Trip Service knows them",
+        "operationId": "getOwnerFleet",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerFleetResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/seat-layouts": {
+      "get": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "operationId": "getOwnerSeatLayouts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeatLayoutResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/schedules": {
+      "get": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "operationId": "getOwnerSchedules",
+        "parameters": [
+          {
+            "name": "routeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfScheduleResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "summary": "Add a regular departure (trips are generated every night for the next 30 days)",
+        "operationId": "postOwnerSchedules",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateScheduleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/schedules/{scheduleId}": {
+      "get": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "operationId": "getOwnerSchedulesByScheduleId",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "summary": "Change time, days or price for trips generated from now on",
+        "operationId": "putOwnerSchedulesByScheduleId",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateScheduleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/schedules/{scheduleId}/deactivate": {
+      "post": {
+        "tags": [
+          "Owner: schedules"
+        ],
+        "operationId": "postOwnerSchedulesByScheduleIdDeactivate",
+        "parameters": [
+          {
+            "name": "scheduleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/trips": {
+      "get": {
+        "tags": [
+          "Owner: trips"
+        ],
+        "operationId": "getOwnerTrips",
+        "parameters": [
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TripStatus"
+            }
+          },
+          {
+            "name": "routeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "scheduleId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfTripListItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/trips/{tripId}": {
+      "get": {
+        "tags": [
+          "Owner: trips"
+        ],
+        "operationId": "getOwnerTripsByTripId",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/trips/{tripId}/price": {
+      "post": {
+        "tags": [
+          "Owner: trips"
+        ],
+        "summary": "Change the full-route seat price of one trip",
+        "operationId": "postOwnerTripsByTripIdPrice",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePriceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/trips/{tripId}/fares": {
+      "post": {
+        "tags": [
+          "Owner: trips"
+        ],
+        "summary": "Set the price for part of the route (otherwise it is shared by distance)",
+        "operationId": "postOwnerTripsByTripIdFares",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/trips/{tripId}/driver": {
+      "post": {
+        "tags": [
+          "Owner: trips"
+        ],
+        "operationId": "postOwnerTripsByTripIdDriver",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignDriverRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/owner/trips/{tripId}/cancel": {
+      "post": {
+        "tags": [
+          "Owner: trips"
+        ],
+        "summary": "Cancel a trip; every passenger is told and refunded in full",
+        "operationId": "postOwnerTripsByTripIdCancel",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReasonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/stops": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Active stops and airports, for the From and To boxes",
+        "operationId": "getStops",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/StopType"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StopResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/routes": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Active routes",
+        "operationId": "getRoutes",
+        "parameters": [
+          {
+            "name": "fromStopId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RouteSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/routes/{slugOrId}": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "A route and its stops, by slug (jaffna-to-colombo) or id",
+        "operationId": "getRoutesBySlugOrId",
+        "parameters": [
+          {
+            "name": "slugOrId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/search": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Trips from one stop to another on a date (Sri Lanka time), including part of a longer route",
+        "operationId": "getSearch",
+        "parameters": [
+          {
+            "name": "fromStopId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "toStopId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "tripType",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/TripType"
+            }
+          },
+          {
+            "name": "ac",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TripSearchResult"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/trips/{tripId}": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Trip detail: stops with times, pickup points, seat layout, fares and cancellation policy",
+        "operationId": "getTripsByTripId",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/trips/{tripId}/quote": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Price, sellable seats, pickup and drop points and refund rules for part of a trip (used by Booking Service)",
+        "operationId": "getTripsByTripIdQuote",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fromStopId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "toStopId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripSegmentQuote"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdminPickupPointResponse": {
+        "required": [
+          "id",
+          "isActive",
+          "latitude",
+          "longitude",
+          "nameEn",
+          "nameSi",
+          "nameTa",
+          "sortOrder"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameTa": {
+            "type": "string"
+          },
+          "nameSi": {
+            "type": "string"
+          },
+          "landmark": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AdminRouteListItem": {
+        "required": [
+          "activeSchedules",
+          "code",
+          "distanceKm",
+          "estimatedDurationMinutes",
+          "fromStopId",
+          "fromStopName",
+          "id",
+          "isActive",
+          "name",
+          "slug",
+          "stopCount",
+          "toStopId",
+          "toStopName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "fromStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fromStopName": {
+            "type": "string"
+          },
+          "toStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toStopName": {
+            "type": "string"
+          },
+          "distanceKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "estimatedDurationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stopCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeSchedules": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AdminStopResponse": {
+        "required": [
+          "code",
+          "district",
+          "id",
+          "isActive",
+          "latitude",
+          "longitude",
+          "nameEn",
+          "nameSi",
+          "nameTa",
+          "pickupPoints",
+          "stopType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameTa": {
+            "type": "string"
+          },
+          "nameSi": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "stopType": {
+            "$ref": "#/components/schemas/StopType"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "airportCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "pickupPoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminPickupPointResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "AssignDriverRequest": {
+        "required": [
+          "driverId"
+        ],
+        "type": "object",
+        "properties": {
+          "driverId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BookingFeeResponse": {
+        "required": [
+          "effectiveFrom",
+          "feePerSeat",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "feePerSeat": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CancellationPolicyResponse": {
+        "required": [
+          "id",
+          "isDefault",
+          "name",
+          "rules"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicyRuleResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChangePriceRequest": {
+        "required": [
+          "seatPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "seatPrice": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateBookingFeeRequest": {
+        "required": [
+          "effectiveFrom",
+          "feePerSeat"
+        ],
+        "type": "object",
+        "properties": {
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "feePerSeat": {
+            "type": "number",
+            "format": "double"
+          },
+          "effectiveFrom": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateCancellationPolicyRequest": {
+        "required": [
+          "isDefault",
+          "name",
+          "rules"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicyRuleRequest"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatePricingRuleRequest": {
+        "required": [
+          "adjustmentType",
+          "days",
+          "name",
+          "priority",
+          "validFrom",
+          "validTo",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "adjustmentType": {
+            "$ref": "#/components/schemas/PriceAdjustmentType"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "days": {
+            "$ref": "#/components/schemas/DaysOfWeek"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateRouteRequest": {
+        "required": [
+          "code",
+          "distanceKm",
+          "estimatedDurationMinutes",
+          "fromStopId",
+          "name",
+          "stops",
+          "toStopId"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          },
+          "fromStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "distanceKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "estimatedDurationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteStopRequest"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateScheduleRequest": {
+        "required": [
+          "days",
+          "departureTimeLocal",
+          "durationMinutes",
+          "hasAirConditioning",
+          "routeId",
+          "seatLayoutId",
+          "seatPrice",
+          "tripType",
+          "validFrom",
+          "vehicleId"
+        ],
+        "type": "object",
+        "properties": {
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seatLayoutId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "departureTimeLocal": {
+            "type": "string",
+            "format": "time"
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "days": {
+            "$ref": "#/components/schemas/DaysOfWeek"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "seatPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "defaultDriverId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateSeatLayoutRequest": {
+        "required": [
+          "cells",
+          "columns",
+          "decks",
+          "name",
+          "rows",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "columns": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "decks": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatCellRequest"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateStopRequest": {
+        "required": [
+          "code",
+          "district",
+          "latitude",
+          "longitude",
+          "name",
+          "stopType"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/components/schemas/NameRequest"
+          },
+          "district": {
+            "type": "string"
+          },
+          "stopType": {
+            "$ref": "#/components/schemas/StopType"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "airportCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateTransferRateRequest": {
+        "required": [
+          "airportStopId",
+          "destination",
+          "hasAirConditioning",
+          "maxPassengers",
+          "price",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "airportStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "destinationStopId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "destination": {
+            "type": "string"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "maxPassengers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DaysOfWeek": {
+        "enum": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          31,
+          32,
+          64,
+          96,
+          127
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "None",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Weekdays",
+          "Saturday",
+          "Sunday",
+          "Weekend",
+          "Daily"
+        ]
+      },
+      "FareResponse": {
+        "required": [
+          "fromStopId",
+          "price",
+          "toStopId"
+        ],
+        "type": "object",
+        "properties": {
+          "fromStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GenerateTripsRequest": {
+        "required": [
+          "days"
+        ],
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "scheduleId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GenerateTripsResult": {
+        "required": [
+          "fromDate",
+          "toDate",
+          "tripsCreated"
+        ],
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "toDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "tripsCreated": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HttpValidationProblemDetails": {
+        "required": [
+          "errors"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "additionalProperties": {}
+      },
+      "NameRequest": {
+        "required": [
+          "en",
+          "si",
+          "ta"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "ta": {
+            "type": "string"
+          },
+          "si": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OperatorResponse": {
+        "required": [
+          "activeSchedules",
+          "businessName",
+          "drivers",
+          "isActive",
+          "ownerId",
+          "updatedAt",
+          "vehicles"
+        ],
+        "type": "object",
+        "properties": {
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "businessName": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "vehicles": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "drivers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeSchedules": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OwnerDriverResponse": {
+        "required": [
+          "driverId",
+          "fullName",
+          "phoneNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "driverId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OwnerFleetResponse": {
+        "required": [
+          "businessName",
+          "drivers",
+          "isActive",
+          "ownerId",
+          "vehicles"
+        ],
+        "type": "object",
+        "properties": {
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "businessName": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "vehicles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnerVehicleResponse"
+            }
+          },
+          "drivers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnerDriverResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "OwnerVehicleResponse": {
+        "required": [
+          "hasAirConditioning",
+          "isActive",
+          "registrationNumber",
+          "seatCount",
+          "vehicleId",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "registrationNumber": {
+            "type": "string"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "seatCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResultOfScheduleResponse": {
+        "required": [
+          "hasNextPage",
+          "hasPreviousPage",
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScheduleResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResultOfTripListItem": {
+        "required": [
+          "hasNextPage",
+          "hasPreviousPage",
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TripListItem"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PickupPointRequest": {
+        "required": [
+          "isActive",
+          "latitude",
+          "longitude",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/NameRequest"
+          },
+          "landmark": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PickupPointResponse": {
+        "required": [
+          "id",
+          "latitude",
+          "longitude",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "landmark": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PolicyRuleRequest": {
+        "required": [
+          "minHoursBeforeDeparture",
+          "refundPercent"
+        ],
+        "type": "object",
+        "properties": {
+          "minHoursBeforeDeparture": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "refundPercent": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PolicyRuleResponse": {
+        "required": [
+          "minHoursBeforeDeparture",
+          "refundPercent"
+        ],
+        "type": "object",
+        "properties": {
+          "minHoursBeforeDeparture": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "refundPercent": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PriceAdjustmentType": {
+        "enum": [
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Percent",
+          "FixedAmount"
+        ]
+      },
+      "PricingRuleResponse": {
+        "required": [
+          "adjustmentType",
+          "days",
+          "id",
+          "isActive",
+          "name",
+          "priority",
+          "validFrom",
+          "validTo",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "routeName": {
+            "type": "string",
+            "nullable": true
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "days": {
+            "$ref": "#/components/schemas/DaysOfWeek"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          },
+          "adjustmentType": {
+            "$ref": "#/components/schemas/PriceAdjustmentType"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": {}
+      },
+      "QuotePoint": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "landmark": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "QuoteRefundRule": {
+        "required": [
+          "minHoursBeforeDeparture",
+          "refundPercent"
+        ],
+        "type": "object",
+        "properties": {
+          "minHoursBeforeDeparture": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "refundPercent": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "QuoteSeat": {
+        "required": [
+          "ladiesOnly",
+          "seatNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "seatNumber": {
+            "type": "string"
+          },
+          "ladiesOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "QuoteStop": {
+        "required": [
+          "code",
+          "name",
+          "points",
+          "stopId"
+        ],
+        "type": "object",
+        "properties": {
+          "stopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuotePoint"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReasonRequest": {
+        "required": [
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReplaceRouteStopsRequest": {
+        "required": [
+          "stops"
+        ],
+        "type": "object",
+        "properties": {
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteStopRequest"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "RouteDetail": {
+        "required": [
+          "route",
+          "stops"
+        ],
+        "type": "object",
+        "properties": {
+          "route": {
+            "$ref": "#/components/schemas/RouteSummary"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteStopResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "RouteStopRequest": {
+        "required": [
+          "allowsDrop",
+          "allowsPickup",
+          "distanceFromStartKm",
+          "minutesFromStart",
+          "stopId"
+        ],
+        "type": "object",
+        "properties": {
+          "stopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minutesFromStart": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distanceFromStartKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "allowsPickup": {
+            "type": "boolean"
+          },
+          "allowsDrop": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RouteStopResponse": {
+        "required": [
+          "allowsDrop",
+          "allowsPickup",
+          "distanceFromStartKm",
+          "minutesFromStart",
+          "sequence",
+          "stop"
+        ],
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stop": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "minutesFromStart": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distanceFromStartKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "allowsPickup": {
+            "type": "boolean"
+          },
+          "allowsDrop": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RouteSummary": {
+        "required": [
+          "code",
+          "distanceKm",
+          "estimatedDurationMinutes",
+          "from",
+          "id",
+          "name",
+          "slug",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "to": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "distanceKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "estimatedDurationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScheduleResponse": {
+        "required": [
+          "days",
+          "departureTimeLocal",
+          "durationMinutes",
+          "hasAirConditioning",
+          "id",
+          "isActive",
+          "operatorName",
+          "ownerId",
+          "routeId",
+          "routeName",
+          "seatLayoutId",
+          "seatLayoutName",
+          "seatPrice",
+          "tripType",
+          "validFrom",
+          "vehicleId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeName": {
+            "type": "string"
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleRegistration": {
+            "type": "string",
+            "nullable": true
+          },
+          "seatLayoutId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seatLayoutName": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "departureTimeLocal": {
+            "type": "string",
+            "format": "time"
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "days": {
+            "$ref": "#/components/schemas/DaysOfWeek"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "seatPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "defaultDriverId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "defaultDriverName": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeatCellRequest": {
+        "required": [
+          "column",
+          "deck",
+          "isWindow",
+          "label",
+          "ladiesOnly",
+          "row",
+          "seatType"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "row": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "column": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seatType": {
+            "$ref": "#/components/schemas/SeatType"
+          },
+          "deck": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isWindow": {
+            "type": "boolean"
+          },
+          "ladiesOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeatCellResponse": {
+        "required": [
+          "column",
+          "deck",
+          "isBookable",
+          "isWindow",
+          "ladiesOnly",
+          "row",
+          "seatNumber",
+          "seatType"
+        ],
+        "type": "object",
+        "properties": {
+          "seatNumber": {
+            "type": "string"
+          },
+          "deck": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "row": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "column": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seatType": {
+            "$ref": "#/components/schemas/SeatType"
+          },
+          "isWindow": {
+            "type": "boolean"
+          },
+          "isBookable": {
+            "type": "boolean"
+          },
+          "ladiesOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeatLayoutResponse": {
+        "required": [
+          "cells",
+          "columns",
+          "decks",
+          "id",
+          "name",
+          "rows",
+          "seatCount",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "columns": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "decks": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seatCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatCellResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeatType": {
+        "enum": [
+          1,
+          2,
+          10,
+          11,
+          12
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Standard",
+          "Sleeper",
+          "Driver",
+          "Door",
+          "Aisle"
+        ]
+      },
+      "SetFareRequest": {
+        "required": [
+          "fromStopId",
+          "price",
+          "toStopId"
+        ],
+        "type": "object",
+        "properties": {
+          "fromStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StopRef": {
+        "required": [
+          "code",
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StopResponse": {
+        "required": [
+          "code",
+          "district",
+          "id",
+          "latitude",
+          "longitude",
+          "name",
+          "stopType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "stopType": {
+            "$ref": "#/components/schemas/StopType"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "airportCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StopType": {
+        "enum": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "City",
+          "BusStand",
+          "Airport",
+          "Landmark"
+        ]
+      },
+      "TransferOption": {
+        "required": [
+          "airport",
+          "currency",
+          "destination",
+          "hasAirConditioning",
+          "id",
+          "maxPassengers",
+          "operatorName",
+          "ownerId",
+          "price",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "airport": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "destinationStopId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "destination": {
+            "type": "string"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "maxPassengers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TransferRateResponse": {
+        "required": [
+          "airportName",
+          "airportStopId",
+          "destination",
+          "hasAirConditioning",
+          "id",
+          "isActive",
+          "maxPassengers",
+          "operatorName",
+          "ownerId",
+          "price",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "airportStopId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "airportName": {
+            "type": "string"
+          },
+          "destinationStopId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "destination": {
+            "type": "string"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "maxPassengers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripAdminSummary": {
+        "required": [
+          "activeOperators",
+          "activeRoutes",
+          "activeSchedules",
+          "activeStops",
+          "cancelledNext7Days",
+          "tripsNext7Days",
+          "tripsToday",
+          "tripsWithoutDriverNext7Days"
+        ],
+        "type": "object",
+        "properties": {
+          "activeRoutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeStops": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeSchedules": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeOperators": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tripsToday": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tripsNext7Days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cancelledNext7Days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tripsWithoutDriverNext7Days": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripDetail": {
+        "required": [
+          "arrivalUtc",
+          "bookingFeePerSeat",
+          "currency",
+          "departureUtc",
+          "fares",
+          "hasAirConditioning",
+          "isBookable",
+          "operatorName",
+          "ownerId",
+          "routeId",
+          "routeName",
+          "seatLayout",
+          "seatPrice",
+          "status",
+          "stops",
+          "totalSeats",
+          "tripId",
+          "tripType",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeName": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "vehicleRegistration": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TripStatus"
+          },
+          "isBookable": {
+            "type": "boolean"
+          },
+          "departureUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arrivalUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "seatPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "bookingFeePerSeat": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "totalSeats": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TripStopResponse"
+            }
+          },
+          "fares": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FareResponse"
+            }
+          },
+          "seatLayout": {
+            "$ref": "#/components/schemas/SeatLayoutResponse"
+          },
+          "cancellationPolicy": {
+            "$ref": "#/components/schemas/CancellationPolicyResponse"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripListItem": {
+        "required": [
+          "arrivalUtc",
+          "departureLocal",
+          "departureUtc",
+          "hasAirConditioning",
+          "id",
+          "operatorName",
+          "ownerId",
+          "routeId",
+          "routeName",
+          "seatPrice",
+          "serviceDate",
+          "status",
+          "totalSeats",
+          "tripType",
+          "vehicleId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeName": {
+            "type": "string"
+          },
+          "scheduleId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "serviceDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "departureUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "departureLocal": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arrivalUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleRegistration": {
+            "type": "string",
+            "nullable": true
+          },
+          "driverId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "driverName": {
+            "type": "string",
+            "nullable": true
+          },
+          "seatPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalSeats": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TripStatus"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripSearchResult": {
+        "required": [
+          "arrivalLocal",
+          "arrivalUtc",
+          "bookingFeePerSeat",
+          "currency",
+          "departureLocal",
+          "departureUtc",
+          "durationMinutes",
+          "fare",
+          "from",
+          "hasAirConditioning",
+          "operatorName",
+          "ownerId",
+          "routeId",
+          "routeName",
+          "to",
+          "totalSeats",
+          "tripId",
+          "tripType",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeName": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "from": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "to": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "departureUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arrivalUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "departureLocal": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arrivalLocal": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fare": {
+            "type": "number",
+            "format": "double"
+          },
+          "bookingFeePerSeat": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "totalSeats": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripSegmentQuote": {
+        "required": [
+          "arrivalUtc",
+          "bookingFeePerSeat",
+          "currency",
+          "departureUtc",
+          "fare",
+          "from",
+          "isBookable",
+          "operatorName",
+          "ownerId",
+          "refundRules",
+          "routeId",
+          "routeName",
+          "seats",
+          "to",
+          "totalSeats",
+          "tripDepartureUtc",
+          "tripId",
+          "tripType",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "routeName": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "isBookable": {
+            "type": "boolean"
+          },
+          "from": {
+            "$ref": "#/components/schemas/QuoteStop"
+          },
+          "to": {
+            "$ref": "#/components/schemas/QuoteStop"
+          },
+          "tripDepartureUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "departureUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arrivalUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fare": {
+            "type": "number",
+            "format": "double"
+          },
+          "bookingFeePerSeat": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "totalSeats": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteSeat"
+            }
+          },
+          "refundRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteRefundRule"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripStatus": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Scheduled",
+          "Boarding",
+          "InProgress",
+          "Completed",
+          "Cancelled"
+        ]
+      },
+      "TripStopResponse": {
+        "required": [
+          "allowsDrop",
+          "allowsPickup",
+          "pickupPoints",
+          "sequence",
+          "stop",
+          "timeLocal",
+          "timeUtc"
+        ],
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stop": {
+            "$ref": "#/components/schemas/StopRef"
+          },
+          "timeUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "timeLocal": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "allowsPickup": {
+            "type": "boolean"
+          },
+          "allowsDrop": {
+            "type": "boolean"
+          },
+          "pickupPoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PickupPointResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "TripType": {
+        "enum": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Bus",
+          "SharedVan",
+          "PrivateHire",
+          "AirportTransfer"
+        ]
+      },
+      "UpdateRouteRequest": {
+        "required": [
+          "distanceKm",
+          "estimatedDurationMinutes",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "distanceKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "estimatedDurationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateScheduleRequest": {
+        "required": [
+          "days",
+          "departureTimeLocal",
+          "durationMinutes",
+          "hasAirConditioning",
+          "seatPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "departureTimeLocal": {
+            "type": "string",
+            "format": "time"
+          },
+          "durationMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "days": {
+            "$ref": "#/components/schemas/DaysOfWeek"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "seatPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "hasAirConditioning": {
+            "type": "boolean"
+          },
+          "defaultDriverId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateStopRequest": {
+        "required": [
+          "district",
+          "latitude",
+          "longitude",
+          "name",
+          "stopType"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/NameRequest"
+          },
+          "district": {
+            "type": "string"
+          },
+          "stopType": {
+            "$ref": "#/components/schemas/StopType"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "airportCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "VehicleType": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Bus",
+          "Van",
+          "Car"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Paste the access token returned by POST /api/identity/auth/verify-otp.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Admin: network"
+    },
+    {
+      "name": "Admin: operations"
+    },
+    {
+      "name": "Admin: pricing"
+    },
+    {
+      "name": "Airport transfers"
+    },
+    {
+      "name": "Owner: airport transfers"
+    },
+    {
+      "name": "Owner: schedules"
+    },
+    {
+      "name": "Owner: trips"
+    },
+    {
+      "name": "Search"
+    }
+  ]
+}
