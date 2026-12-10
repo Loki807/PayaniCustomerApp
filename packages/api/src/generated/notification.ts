@@ -38,6 +38,65 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AudienceCountRequest: {
+            audience: components["schemas"]["CampaignAudience"];
+            channel: components["schemas"]["NotificationChannel"];
+            /** Format: uuid */
+            routeId?: string | null;
+        };
+        AudienceCountResponse: {
+            /** Format: int32 */
+            recipients: number;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CampaignAudience: 1 | 2 | 3 | 4;
+        CampaignRequest: {
+            audience: components["schemas"]["CampaignAudience"];
+            body: components["schemas"]["CampaignText"];
+            channel: components["schemas"]["NotificationChannel"];
+            name: string;
+            /** Format: uuid */
+            routeId?: string | null;
+            title: components["schemas"]["CampaignText"];
+        };
+        CampaignResponse: {
+            audience: components["schemas"]["CampaignAudience"];
+            body: components["schemas"]["CampaignText"];
+            channel: components["schemas"]["NotificationChannel"];
+            /** Format: date-time */
+            completedAt?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            createdBy?: string | null;
+            /** Format: int32 */
+            failedCount: number;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int32 */
+            recipientCount: number;
+            /** Format: uuid */
+            routeId?: string | null;
+            /** Format: date-time */
+            scheduledAt?: string | null;
+            /** Format: int32 */
+            sentCount: number;
+            status: components["schemas"]["CampaignStatus"];
+            title: components["schemas"]["CampaignText"];
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CampaignStatus: 1 | 2 | 3 | 4 | 5;
+        CampaignText: {
+            en: string;
+            si: string;
+            ta: string;
+        };
         /**
          * Format: int32
          * @enum {integer}
@@ -94,6 +153,19 @@ export interface components {
          * @enum {integer}
          */
         NotificationChannel: 1 | 2 | 3;
+        PagedResultOfCampaignResponse: {
+            readonly hasNextPage: boolean;
+            readonly hasPreviousPage: boolean;
+            items: components["schemas"]["CampaignResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            readonly totalPages: number;
+        };
         PagedResultOfMessageResponse: {
             readonly hasNextPage: boolean;
             readonly hasPreviousPage: boolean;
@@ -122,6 +194,10 @@ export interface components {
             languageCode?: string | null;
             platform: components["schemas"]["DevicePlatform"];
             token: string;
+        };
+        ScheduleCampaignRequest: {
+            /** Format: date-time */
+            scheduledAt: string;
         };
         TemplateResponse: {
             body: string;

@@ -34,6 +34,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payment/owner/earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My earnings between two dates (Sri Lanka time, inclusive) and what is not paid out yet */
+        get: operations["getOwnerEarnings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payment/owner/ledger": {
         parameters: {
             query?: never;
@@ -43,6 +60,40 @@ export interface paths {
         };
         /** My ledger lines, newest first: fares, commission, refunds and cash collected */
         get: operations["getOwnerLedger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payment/owner/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My weekly payouts, newest first */
+        get: operations["getOwnerPayouts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payment/owner/payouts/{payoutId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of my payouts with its lines */
+        get: operations["getOwnerPayoutsByPayoutId"];
         put?: never;
         post?: never;
         delete?: never;
@@ -95,9 +146,36 @@ export interface components {
             percent: number;
             tripType?: components["schemas"]["TripType"];
         };
+        EarningsSummary: {
+            /** Format: int32 */
+            bookings: number;
+            /** Format: double */
+            cashCollected: number;
+            /** Format: double */
+            commission: number;
+            currency: string;
+            /** Format: double */
+            earned: number;
+            /** Format: double */
+            fares: number;
+            /** Format: date */
+            from: string;
+            /** Format: double */
+            openBalance: number;
+            /** Format: double */
+            paidOut: number;
+            /** Format: double */
+            refunds: number;
+            /** Format: date */
+            to: string;
+        };
         EndCommissionRateRequest: {
             /** Format: date */
             lastDay: string;
+        };
+        GeneratePayoutsRequest: {
+            /** Format: date */
+            weekStart?: string | null;
         };
         HttpValidationProblemDetails: {
             detail?: string | null;
@@ -140,6 +218,9 @@ export interface components {
          * @enum {integer}
          */
         LedgerEntryType: 1 | 2 | 3 | 4 | 5 | 6;
+        MarkPayoutPaidRequest: {
+            bankReference: string;
+        };
         NotificationItem: {
             /** Format: double */
             amount?: number | null;
@@ -200,6 +281,19 @@ export interface components {
             /** Format: int32 */
             readonly totalPages: number;
         };
+        PagedResultOfPayoutListItem: {
+            readonly hasNextPage: boolean;
+            readonly hasPreviousPage: boolean;
+            items: components["schemas"]["PayoutListItem"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            readonly totalPages: number;
+        };
         PagedResultOfRefundListItem: {
             readonly hasNextPage: boolean;
             readonly hasPreviousPage: boolean;
@@ -212,6 +306,14 @@ export interface components {
             totalCount: number;
             /** Format: int32 */
             readonly totalPages: number;
+        };
+        PayeeResponse: {
+            accountName?: string | null;
+            accountNumber?: string | null;
+            bankName?: string | null;
+            branchName?: string | null;
+            businessName: string;
+            phoneNumber: string;
         };
         /**
          * Format: int32
@@ -284,6 +386,63 @@ export interface components {
          * @enum {integer}
          */
         PaymentStatus: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+        PayoutActionRequest: {
+            notes: string;
+        };
+        PayoutDetail: {
+            /** Format: date-time */
+            approvedAt?: string | null;
+            entries: components["schemas"]["LedgerEntryResponse"][];
+            notes?: string | null;
+            payee?: components["schemas"]["PayeeResponse"];
+            payout: components["schemas"]["PayoutListItem"];
+        };
+        PayoutListItem: {
+            bankReference?: string | null;
+            /** Format: double */
+            cashCollected: number;
+            /** Format: double */
+            commission: number;
+            currency: string;
+            /** Format: double */
+            fares: number;
+            hasBankAccount: boolean;
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            netAmount: number;
+            /** Format: uuid */
+            ownerId: string;
+            ownerName?: string | null;
+            /** Format: date-time */
+            paidAt?: string | null;
+            /** Format: date */
+            periodEnd: string;
+            /** Format: date */
+            periodStart: string;
+            /** Format: double */
+            refunds: number;
+            status: components["schemas"]["PayoutStatus"];
+        };
+        PayoutRunResponse: {
+            /** Format: int32 */
+            alreadyMade: number;
+            /** Format: int32 */
+            carriedOver: number;
+            /** Format: int32 */
+            created: number;
+            /** Format: date */
+            periodEnd: string;
+            /** Format: date */
+            periodStart: string;
+            /** Format: double */
+            totalNet: number;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        PayoutStatus: 1 | 2 | 3 | 4 | 5;
         ProblemDetails: {
             detail?: string | null;
             instance?: string | null;
@@ -416,6 +575,38 @@ export interface operations {
             };
         };
     };
+    getOwnerEarnings: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EarningsSummary"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     getOwnerLedger: {
         parameters: {
             query?: {
@@ -435,6 +626,60 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedResultOfLedgerEntryResponse"];
+                };
+            };
+        };
+    };
+    getOwnerPayouts: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfPayoutListItem"];
+                };
+            };
+        };
+    };
+    getOwnerPayoutsByPayoutId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                payoutId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };

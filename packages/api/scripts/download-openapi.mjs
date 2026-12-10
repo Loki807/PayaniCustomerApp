@@ -1,6 +1,6 @@
 // Saves the OpenAPI documents of the running services into openapi/, ready for `pnpm api:generate`.
 // Start the backend first (Aspire AppHost, or `dotnet run` per service in Development).
-// Override the service addresses with IDENTITY_URL, TRIP_URL, BOOKING_URL, PAYMENT_URL, TRACKING_URL and
+// Override the service addresses with IDENTITY_URL, FLEET_URL, TRIP_URL, BOOKING_URL, PAYMENT_URL, TRACKING_URL and
 // NOTIFICATION_URL.
 import { writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const services = {
   identity: process.env.IDENTITY_URL ?? 'http://localhost:5101',
+  fleet: process.env.FLEET_URL ?? 'http://localhost:5102',
   trip: process.env.TRIP_URL ?? 'http://localhost:5103',
   booking: process.env.BOOKING_URL ?? 'http://localhost:5104',
   payment: process.env.PAYMENT_URL ?? 'http://localhost:5105',

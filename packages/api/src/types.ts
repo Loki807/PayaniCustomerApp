@@ -1,11 +1,13 @@
 // Short names for the schemas the app uses. Regenerate src/generated with `pnpm api:generate`.
 import type { components as Booking } from './generated/booking';
+import type { components as Fleet } from './generated/fleet';
 import type { components as Identity } from './generated/identity';
 import type { components as Payment } from './generated/payment';
 import type { components as Tracking } from './generated/tracking';
 import type { components as Trip } from './generated/trip';
 
 type BookingSchemas = Booking['schemas'];
+type FleetSchemas = Fleet['schemas'];
 type IdentitySchemas = Identity['schemas'];
 type PaymentSchemas = Payment['schemas'];
 type TripSchemas = Trip['schemas'];
@@ -34,6 +36,11 @@ export type TripListItem = TripSchemas['TripListItem'];
 export type FleetTripDetail = TripSchemas['FleetTripDetail'];
 export type OwnerFleetResponse = TripSchemas['OwnerFleetResponse'];
 export type OwnerVehicleResponse = TripSchemas['OwnerVehicleResponse'];
+export type OwnerDriverResponse = TripSchemas['OwnerDriverResponse'];
+export type ScheduleResponse = TripSchemas['ScheduleResponse'];
+export type CreateScheduleRequest = TripSchemas['CreateScheduleRequest'];
+export type UpdateScheduleRequest = TripSchemas['UpdateScheduleRequest'];
+export type RouteSummary = TripSchemas['RouteSummary'];
 
 export type SeatMapResponse = BookingSchemas['SeatMapResponse'];
 export type SeatState = BookingSchemas['SeatState'];
@@ -65,6 +72,22 @@ export type SendQuoteRequest = BookingSchemas['SendQuoteRequest'];
 export type HireJob = BookingSchemas['HireJob'];
 
 export type CheckoutResponse = PaymentSchemas['CheckoutResponse'];
+export type EarningsSummary = PaymentSchemas['EarningsSummary'];
+export type PayoutListItem = PaymentSchemas['PayoutListItem'];
+export type PayoutDetail = PaymentSchemas['PayoutDetail'];
+export type LedgerEntryResponse = PaymentSchemas['LedgerEntryResponse'];
+export type OwnerBalanceResponse = PaymentSchemas['OwnerBalanceResponse'];
+
+export type OwnerResponse = FleetSchemas['OwnerResponse'];
+export type RegisterOwnerRequest = FleetSchemas['RegisterOwnerRequest'];
+export type UpdateOwnerRequest = FleetSchemas['UpdateOwnerRequest'];
+export type BankAccountRequest = FleetSchemas['BankAccountRequest'];
+export type BankAccountDto = FleetSchemas['BankAccountDto'];
+export type VehicleResponse = FleetSchemas['VehicleResponse'];
+export type RegisterVehicleRequest = FleetSchemas['RegisterVehicleRequest'];
+export type DriverResponse = FleetSchemas['DriverResponse'];
+export type RegisterDriverRequest = FleetSchemas['RegisterDriverRequest'];
+export type DocumentResponse = FleetSchemas['DocumentResponse'];
 
 export type TripLiveState = TrackingSchemas['TripLiveState'];
 export type PositionFix = TrackingSchemas['PositionFix'];

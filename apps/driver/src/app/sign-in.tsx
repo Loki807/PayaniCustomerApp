@@ -8,12 +8,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { api } from '@/lib/api';
-import { canUseDriverApp } from '@/lib/roles';
 import { useSession } from '@/stores/session';
 
 type Step = 'phone' | 'code';
 
-/** Phone + SMS code sign-in for owners and their drivers; other accounts are told to use the customer app. */
+/** Phone + SMS code sign-in for owners, their drivers and people applying to become an owner. */
 export default function SignInScreen() {
   const { t, i18n } = useTranslation();
   const signIn = useSession((state) => state.signIn);
@@ -54,20 +53,10 @@ export default function SignInScreen() {
           },
         }),
       ),
-    onSuccess: async (response) => {
-      if (!canUseDriverApp(response.user)) {
-        // Not an approved owner or driver: end this sign-in at once, so the session is not left open.
-        await api.identity
-          .POST('/api/identity/auth/logout', {
-            body: { refreshToken: response.refreshToken, allDevices: false },
-          })
-          .catch(() => undefined);
-        setError(t('driver.signIn.notFleet'));
-        setStep('phone');
-        return;
-      }
+    onSuccess: (response) => {
       setError(null);
-      // The protected stack moves to the trips once the session holds an owner or driver.
+      // The protected stacks move on: approved owners and drivers to their trips, anyone else to the owner
+      // application (a driver not yet added by an owner is told so there).
       signIn(response);
     },
     onError: (failure) => setError(errorMessage(failure, t)),

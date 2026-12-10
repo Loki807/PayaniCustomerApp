@@ -61,6 +61,7 @@ export default function RootLayout() {
 
 function AppStack() {
   const { t, i18n } = useTranslation();
+  const signedIn = useSession((state) => state.status === 'signedIn');
   const allowed = useSession((state) => state.status === 'signedIn' && canUseDriverApp(state.user));
   usePushRegistration({ ...pushOptions, session: useSession, language: i18n.language });
   return (
@@ -82,8 +83,22 @@ function AppStack() {
         />
         <Stack.Screen name="job/[bookingId]" options={{ title: t('driver.job.title') }} />
         <Stack.Screen name="request/[requestId]" options={{ title: t('driver.request.title') }} />
+        <Stack.Screen name="schedule/[scheduleId]" options={{ title: t('driver.schedules.title') }} />
+        <Stack.Screen name="payout/[payoutId]" options={{ title: t('driver.payouts.title') }} />
       </Stack.Protected>
-      <Stack.Protected guard={!allowed}>
+      <Stack.Protected guard={signedIn && !allowed}>
+        <Stack.Screen name="onboarding" options={{ title: t('driver.onboarding.title') }} />
+      </Stack.Protected>
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="business/profile" options={{ title: t('driver.business.profile') }} />
+        <Stack.Screen name="business/bank" options={{ title: t('driver.business.bank') }} />
+        <Stack.Screen name="business/documents" options={{ title: t('driver.documents.title') }} />
+        <Stack.Screen name="business/vehicles" options={{ title: t('driver.business.vehicles') }} />
+        <Stack.Screen name="business/vehicle-new" options={{ title: t('driver.vehicles.add') }} />
+        <Stack.Screen name="business/drivers" options={{ title: t('driver.business.drivers') }} />
+        <Stack.Screen name="business/driver-new" options={{ title: t('driver.drivers.add') }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="sign-in" options={{ title: t('auth.title') }} />
       </Stack.Protected>
     </Stack>

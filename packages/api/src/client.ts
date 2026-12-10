@@ -2,6 +2,7 @@ import createClient, { type Client } from 'openapi-fetch';
 
 import { ApiError, networkError, toApiError } from './errors';
 import type { paths as BookingPaths } from './generated/booking';
+import type { paths as FleetPaths } from './generated/fleet';
 import type { components as IdentityComponents, paths as IdentityPaths } from './generated/identity';
 import type { paths as NotificationPaths } from './generated/notification';
 import type { paths as PaymentPaths } from './generated/payment';
@@ -26,6 +27,7 @@ export interface PayaniApiOptions {
 
 export interface PayaniApi {
   identity: Client<IdentityPaths>;
+  fleet: Client<FleetPaths>;
   trip: Client<TripPaths>;
   booking: Client<BookingPaths>;
   payment: Client<PaymentPaths>;
@@ -163,6 +165,7 @@ export function createPayaniApi(options: PayaniApiOptions): PayaniApi {
   const clientOptions = { baseUrl, fetch: send };
   return {
     identity: createClient<IdentityPaths>(clientOptions),
+    fleet: createClient<FleetPaths>(clientOptions),
     trip: createClient<TripPaths>(clientOptions),
     booking: createClient<BookingPaths>(clientOptions),
     payment: createClient<PaymentPaths>(clientOptions),
