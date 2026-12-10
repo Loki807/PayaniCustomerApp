@@ -1,6 +1,17 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { TripType, unwrap } from '@payani/api';
-import { Badge, Button, Card, colors, LoadingView, MessageView, Row, spacing, Text } from '@payani/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  colors,
+  LoadingView,
+  MessageView,
+  Row,
+  Screen,
+  spacing,
+  Text,
+} from '@payani/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -8,7 +19,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { RefundRules } from '@/components/RefundRules';
-import { Screen } from '@/components/Screen';
 import { SeatMap } from '@/components/SeatMap';
 import { api } from '@/lib/api';
 import { errorMessage, isApiError } from '@/lib/errors';

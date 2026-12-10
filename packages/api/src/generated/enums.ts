@@ -31,6 +31,24 @@ export const Gender = {
 } as const;
 export type Gender = (typeof Gender)[keyof typeof Gender];
 
+export const HireRequestStatus = {
+  Open: 1,
+  Quoted: 2,
+  Accepted: 3,
+  Cancelled: 4,
+  Expired: 5,
+} as const;
+export type HireRequestStatus = (typeof HireRequestStatus)[keyof typeof HireRequestStatus];
+
+export const InventoryStatus = {
+  Open: 1,
+  Closed: 2,
+  Cancelled: 3,
+  Departed: 4,
+  Completed: 5,
+} as const;
+export type InventoryStatus = (typeof InventoryStatus)[keyof typeof InventoryStatus];
+
 export const LedgerEntryType = {
   Fare: 1,
   Commission: 2,
@@ -103,6 +121,15 @@ export const PriceAdjustmentType = {
 } as const;
 export type PriceAdjustmentType = (typeof PriceAdjustmentType)[keyof typeof PriceAdjustmentType];
 
+export const QuoteStatus = {
+  Offered: 1,
+  Accepted: 2,
+  Declined: 3,
+  Withdrawn: 4,
+  Expired: 5,
+} as const;
+export type QuoteStatus = (typeof QuoteStatus)[keyof typeof QuoteStatus];
+
 export const RefundStatus = {
   Requested: 1,
   Processing: 2,
@@ -134,6 +161,21 @@ export const StopType = {
   Landmark: 4,
 } as const;
 export type StopType = (typeof StopType)[keyof typeof StopType];
+
+export const TrackingStatus = {
+  NotStarted: 1,
+  InProgress: 2,
+  Completed: 3,
+  Cancelled: 4,
+} as const;
+export type TrackingStatus = (typeof TrackingStatus)[keyof typeof TrackingStatus];
+
+export const TransferDirection = {
+  None: 0,
+  FromAirport: 1,
+  ToAirport: 2,
+} as const;
+export type TransferDirection = (typeof TransferDirection)[keyof typeof TransferDirection];
 
 export const TripStatus = {
   Scheduled: 1,

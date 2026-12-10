@@ -1,13 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { TripType } from '@payani/api';
-import { Button, Card, colors, radius, Segmented, spacing, Text } from '@payani/ui';
+import { Button, Card, colors, radius, Screen, Segmented, spacing, Text } from '@payani/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DateStrip } from '@/components/DateStrip';
-import { Screen } from '@/components/Screen';
 import { useSearch, type SearchTripType, type StopChoice } from '@/stores/search';
 
 export default function SearchScreen() {

@@ -1,12 +1,11 @@
 import { Gender, unwrap } from '@payani/api';
-import { Button, colors, Segmented, spacing, Text, TextField } from '@payani/ui';
+import { Button, colors, Screen, Segmented, spacing, Text, TextField } from '@payani/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Switch, View } from 'react-native';
 
-import { Screen } from '@/components/Screen';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { displayPhone, normalizePhone } from '@/lib/phone';

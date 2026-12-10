@@ -11,6 +11,7 @@ import {
   MessageView,
   radius,
   Row,
+  Screen,
   spacing,
   Text,
   TextField,
@@ -23,7 +24,6 @@ import { StyleSheet, View } from 'react-native';
 
 import { RatingInput } from '@/components/RatingInput';
 import { RefundRules } from '@/components/RefundRules';
-import { Screen } from '@/components/Screen';
 import { TicketCard } from '@/components/TicketCard';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';

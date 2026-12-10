@@ -1497,6 +1497,186 @@
         }
       }
     },
+    "/api/trip/fleet/trips": {
+      "get": {
+        "tags": [
+          "Driver app: trips"
+        ],
+        "summary": "My trips on a day (Sri Lanka date, today when empty), plus any trip still running",
+        "operationId": "getFleetTrips",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TripListItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/fleet/trips/{tripId}": {
+      "get": {
+        "tags": [
+          "Driver app: trips"
+        ],
+        "summary": "One trip with its stops, times and pickup points",
+        "operationId": "getFleetTripsByTripId",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FleetTripDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/fleet/trips/{tripId}/start": {
+      "post": {
+        "tags": [
+          "Driver app: trips"
+        ],
+        "summary": "Start the trip (from 2 hours before departure): sales stop and live tracking begins",
+        "operationId": "postFleetTripsByTripIdStart",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trip/fleet/trips/{tripId}/complete": {
+      "post": {
+        "tags": [
+          "Driver app: trips"
+        ],
+        "summary": "End the trip: bookings are completed and live tracking stops",
+        "operationId": "postFleetTripsByTripIdComplete",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripListItem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/trip/owner/transfer-rates": {
       "get": {
         "tags": [
@@ -2567,6 +2747,47 @@
           }
         }
       }
+    },
+    "/api/trip/cancellation-policy": {
+      "get": {
+        "tags": [
+          "Trips"
+        ],
+        "summary": "Refund rules for a trip type (Payani's default policy)",
+        "operationId": "getCancellationPolicy",
+        "parameters": [
+          {
+            "name": "tripType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TripType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationPolicyResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3208,6 +3429,22 @@
           "price": {
             "type": "number",
             "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FleetTripDetail": {
+        "required": [
+          "detail",
+          "trip"
+        ],
+        "type": "object",
+        "properties": {
+          "trip": {
+            "$ref": "#/components/schemas/TripListItem"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/TripDetail"
           }
         },
         "additionalProperties": false
@@ -5111,6 +5348,9 @@
       "name": "Airport transfers"
     },
     {
+      "name": "Driver app: trips"
+    },
+    {
       "name": "Owner: airport transfers"
     },
     {
@@ -5121,6 +5361,9 @@
     },
     {
       "name": "Search"
+    },
+    {
+      "name": "Trips"
     }
   ]
 }

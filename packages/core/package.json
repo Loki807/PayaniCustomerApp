@@ -1,0 +1,26 @@
+{
+  "name": "@payani/core",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@payani/api": "workspace:*"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "*",
+    "expo-secure-store": "*",
+    "i18next": "*",
+    "zustand": "*"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "expo-secure-store": "~57.0.4",
+    "i18next": "^27.2.11",
+    "typescript": "~6.0.3",
+    "zustand": "^5.1.0"
+  }
+}

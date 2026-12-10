@@ -8,6 +8,7 @@ import {
   Divider,
   MessageView,
   Row,
+  Screen,
   Segmented,
   spacing,
   Text,
@@ -22,7 +23,6 @@ import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { HoldBanner } from '@/components/HoldBanner';
 import { OptionList } from '@/components/OptionList';
-import { Screen } from '@/components/Screen';
 import { api } from '@/lib/api';
 import { cashAllowed, checkoutSchema, toBookingRequest, type CheckoutForm } from '@/lib/checkout-form';
 import { errorMessage, isApiError } from '@/lib/errors';
