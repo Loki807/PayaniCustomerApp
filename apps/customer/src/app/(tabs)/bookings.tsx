@@ -1,6 +1,6 @@
-import { MyBookingsScope, unwrap, type BookingListItem } from '@payani/api';
+import { MyBookingsScope, unwrap, type BookingListItem, type HireRequestResponse } from '@payani/api';
 import { Badge, Card, colors, LoadingView, MessageView, Segmented, spacing, Text } from '@payani/ui';
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,14 @@ import { SignInPrompt } from '@/components/SignInPrompt';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { formatDateTime, formatMoney } from '@/lib/format';
-import { bookingStatusLabel, bookingStatusTone, paymentStateLabel, paymentStateTone } from '@/lib/labels';
+import { hireStatusLabel, hireStatusTone, isRequestOpen, openQuotes } from '@/lib/hire';
+import {
+  bookingStatusLabel,
+  bookingStatusTone,
+  paymentStateLabel,
+  paymentStateTone,
+  tripTypeLabel,
+} from '@/lib/labels';
 import { queryKeys } from '@/lib/query';
 import { useSession } from '@/stores/session';
 
@@ -92,9 +99,63 @@ function BookingList({ scope }: { scope: Scope }) {
           onAction={scope === MyBookingsScope.Upcoming ? () => router.navigate('/') : undefined}
         />
       }
+      ListHeaderComponent={scope === MyBookingsScope.Upcoming ? <OpenHireRequests /> : null}
       ListFooterComponent={bookings.isFetchingNextPage ? <LoadingView /> : null}
       renderItem={({ item }) => <BookingRow item={item} />}
     />
+  );
+}
+
+/** Hire and airport transfer requests still waiting for quotes or a choice, above the bookings. */
+function OpenHireRequests() {
+  const { t } = useTranslation();
+  const requests = useQuery({
+    queryKey: queryKeys.hireRequests,
+    queryFn: () =>
+      unwrap(api.booking.GET('/api/booking/hire-requests', { params: { query: { page: 1, pageSize: 20 } } })),
+    refetchInterval: 60_000,
+  });
+  const open = (requests.data?.items ?? []).filter((request) => isRequestOpen(request.status));
+  if (open.length === 0) {
+    return null;
+  }
+  return (
+    <View style={styles.section}>
+      <Text variant="label">{t('hire.openRequests')}</Text>
+      {open.map((request) => (
+        <HireRequestRow key={request.id} request={request} />
+      ))}
+    </View>
+  );
+}
+
+function HireRequestRow({ request }: { request: HireRequestResponse }) {
+  const { t, i18n } = useTranslation();
+  const quotes = openQuotes(request.quotes);
+  return (
+    <Card
+      onPress={() => router.push({ pathname: '/hire/[requestId]', params: { requestId: request.id } })}
+      testID={`hire-${request.id}`}
+    >
+      <View style={styles.header}>
+        <Text variant="label" style={styles.flex}>
+          {tripTypeLabel(request.tripType, t)}
+        </Text>
+        <Badge label={hireStatusLabel(request.status, t)} tone={hireStatusTone(request.status)} />
+      </View>
+      <Text variant="small">{formatDateTime(request.pickupAtUtc, i18n.language)}</Text>
+      <Text variant="caption" numberOfLines={1}>
+        {request.pickupAddress} → {request.dropAddress}
+      </Text>
+      <Text variant="small" color={quotes.length > 0 ? colors.primaryDark : colors.textMuted}>
+        {quotes.length > 0
+          ? t('hire.quotesFrom', {
+              count: quotes.length,
+              price: formatMoney(quotes[0]!.price, i18n.language, quotes[0]!.currency),
+            })
+          : t('hire.waiting')}
+      </Text>
+    </Card>
   );
 }
 
@@ -129,4 +190,5 @@ const styles = StyleSheet.create({
   list: { padding: spacing.lg, gap: spacing.md, flexGrow: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
+  section: { gap: spacing.md, marginBottom: spacing.md },
 });

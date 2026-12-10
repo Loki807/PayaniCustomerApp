@@ -1,6 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { colors, radius, spacing, Text } from '@payani/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
+
+import { Text } from './Text';
+import { colors, radius, spacing } from './theme';
 
 export interface Option<T> {
   value: T;

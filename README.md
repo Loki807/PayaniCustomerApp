@@ -1,8 +1,14 @@
 # Payani mobile apps
 
-The Payani customer app (Expo, React Native) and the shared packages it is built from. Customers search buses and
-shared vans across Sri Lanka, pick seats, hold them for 10 minutes, pay with PayHere or cash, get QR e-tickets,
-cancel with a refund and rate their trip, in Tamil, English or Sinhala.
+The Payani customer app and driver app (Expo, React Native) and the shared packages they are built from.
+
+- **Customers** search buses and shared vans across Sri Lanka, pick seats, hold them for 10 minutes, pay with
+  PayHere or cash, get QR e-tickets, cancel with a refund and rate their trip. They request a private van or an
+  airport transfer and accept an operator's quote (or a fixed airport price), and follow their vehicle live on a map.
+- **Owners and drivers** see the day's trips and hire jobs, start and end them, scan QR tickets, mark no-shows and
+  cash, and share the vehicle's GPS with passengers. Owners send quotes for hire requests.
+
+Both apps speak Tamil, English and Sinhala.
 
 The backend lives in the PayaniBacend repository; this app talks only to its API gateway.
 
@@ -11,11 +17,13 @@ The backend lives in the PayaniBacend repository; this app talks only to its API
 | Path            | What it is                                                                                   |
 | --------------- | -------------------------------------------------------------------------------------------- |
 | `apps/customer` | The customer app: Expo SDK 57, Expo Router, TanStack Query, Zustand, react-hook-form + zod   |
+| `apps/driver`   | The driver and owner app: trips, passengers, QR scan (expo-camera), background GPS           |
+| `packages/core` | App plumbing both apps share: session store, secure storage, errors, formatting, labels      |
 | `packages/api`  | Typed API client generated from the backend's OpenAPI documents (openapi-typescript + fetch) |
-| `packages/ui`   | Buttons, text, cards, chips and the theme shared by the apps                                 |
+| `packages/ui`   | Screen, buttons, text, cards, chips, option lists, steppers and the theme shared by the apps |
 | `packages/i18n` | i18next set-up and the ta / en / si strings (`locales/*.json`)                               |
 
-pnpm workspaces and Turborepo tie them together. The driver app joins as `apps/driver` in Phase 6.
+pnpm workspaces and Turborepo tie them together.
 
 ## Requirements
 
@@ -28,6 +36,7 @@ pnpm workspaces and Turborepo tie them together. The driver app joins as `apps/d
 ```bash
 pnpm install
 pnpm start            # Expo dev server for the customer app, opens in Expo Go
+pnpm start:driver     # the same for the driver app (port 8082, so both can run at once)
 ```
 
 Scan the QR code with the camera (iOS) or Expo Go (Android). Press `a` for an Android emulator or `i` for the iOS
@@ -59,7 +68,7 @@ A **phone on USB (Android)**: `adb reverse tcp:5100 tcp:5100` and start with
 
 Any other gateway: `EXPO_PUBLIC_API_URL=https://… pnpm start`.
 
-### Test user
+### Test users
 
 | What          | Value                                                                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -69,6 +78,47 @@ Any other gateway: `EXPO_PUBLIC_API_URL=https://… pnpm start`.
 | Trips to book | The seeded demo trips: Colombo ↔ Jaffna by bus (Colombo → Jaffna at 9:00 PM) and Jaffna → Colombo by shared van (6:00 AM), for the coming days         |
 
 Any other Sri Lankan mobile number signs up a new customer with the same code.
+
+Driver app (same code `123456`):
+
+| Who         | Phone                         | Sees                                                                                  |
+| ----------- | ----------------------------- | ------------------------------------------------------------------------------------- |
+| Demo owner  | `077 000 0020` (+94770000020) | Yarl Express: every trip and hire job, the Requests tab to quote, start and end trips |
+| Demo driver | `077 000 0030` (+94770000030) | Trips assigned to them or not yet assigned, hire jobs; no quoting                     |
+
+A customer number is refused in the driver app with a message to use the customer app.
+
+### Trying a trip day
+
+1. In the customer app (demo customer), book a seat on today's or tomorrow's demo trip, and pay (simulator) or
+   choose cash.
+2. In the driver app, open the trip. **Start trip** works from 2 hours before departure. Starting asks for
+   location permission and starts sharing GPS.
+3. Scan the customer's QR ticket (My trips → booking → ticket) with **Scan**, or type its code. Cash bookings show
+   _Collect Rs. … in cash_ with a **Cash received** button.
+4. In the customer app, the booking shows **Track your vehicle live** from an hour before departure: the map
+   moves as the driver's phone sends positions.
+5. **End trip** completes the bookings, so the customer can rate the trip.
+
+Hire and airport transfer: in the customer app tap **Private van or airport transfer** on the search screen. With a
+seeded airport, fixed prices show and book at once; otherwise _Ask for quotes_ sends the request. Sign in to the
+driver app as the demo owner, open **Requests**, pick a vehicle, enter a price and send. Back in the customer app
+(My trips, or the request screen, which refreshes every 15 seconds) accept the quote and pay. The job then shows on
+the owner's and driver's Trips tab from the pickup day; start it from 2 hours before pickup.
+
+### Background GPS needs a development build
+
+Expo Go cannot run location in the background. In Expo Go the driver app shares GPS **while the app is open**
+(the banner says so). For background sharing, with a notification while the trip runs, use a development build:
+
+```bash
+cd apps/driver
+eas build --profile development --platform android   # or: npx expo run:android with Android Studio
+pnpm --filter @payani/driver start:dev-client
+```
+
+Allow location _all the time_ when asked. Positions are sent every 10 to 15 seconds in batches; when the phone is
+offline they wait (up to 1,000) and go out when the connection is back.
 
 Cash payment shows only when an admin turns it on in the admin panel (Payment settings) and the booking is under
 the cash limit set there.
@@ -84,9 +134,10 @@ pnpm i18n:check       # every string in ta, en and si, same placeholders, no key
 pnpm format:check     # Prettier
 ```
 
-The tests cover the helpers (money, Colombo dates, phone numbers, seat map, PayHere hand-off) and the booking flow
-on screen: choosing seats, the ladies-only rule, the exact booking request sent for a card or cash checkout and where
-the app goes next.
+The tests cover the helpers (money, Colombo dates, phone numbers, seat map, PayHere hand-off, hire form, quotes,
+GPS batching, passenger list) and screens: the booking flow (seats, ladies-only rule, the exact booking request for
+card or cash), accepting a hire quote and paying, the driver's passenger list and boarding, and sending a quote. The
+live-tracking client is tested against a fake hub connection (watch, positions, reconnect, refused access).
 
 ### Booking flow against the real backend
 
@@ -101,17 +152,19 @@ PAYANI_API_URL=http://localhost:5100 pnpm --filter @payani/api test:live
 ## When the backend API changes
 
 ```bash
-pnpm --filter @payani/api download   # saves Identity, Trip, Booking and Payment OpenAPI docs (services on 5101, 5103-5105)
+pnpm --filter @payani/api download   # saves Identity, Trip, Booking, Payment and Tracking OpenAPI docs (5101, 5103-5106)
 pnpm api:generate                    # regenerates packages/api/src/generated
 pnpm typecheck                       # shows every screen the change touches
 ```
 
-Other service addresses: `IDENTITY_URL`, `TRIP_URL`, `BOOKING_URL`, `PAYMENT_URL`. Only the customer endpoints are kept;
-admin, bus-owner and webhook endpoints are left out of the app's client.
+Other service addresses: `IDENTITY_URL`, `TRIP_URL`, `BOOKING_URL`, `PAYMENT_URL`, `TRACKING_URL`. Admin, simulator
+and webhook endpoints are left out of the client; customer, owner and driver endpoints are kept (types only, so they
+add nothing to the app bundles). Live tracking uses the SignalR hub `/hubs/tracking` through the gateway
+(`watchTrip` in `packages/api`).
 
 ## Builds (EAS)
 
-`apps/customer/eas.json` has three profiles:
+`apps/customer/eas.json` and `apps/driver/eas.json` have three profiles:
 
 | Profile       | What you get                                                                                | Command                                              |
 | ------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
@@ -119,7 +172,7 @@ admin, bus-owner and webhook endpoints are left out of the app's client.
 | `preview`     | An installable test build for the team                                                      | `eas build --profile preview --platform android`     |
 | `production`  | Store builds, version numbers kept by EAS                                                   | `eas build --profile production --platform all`      |
 
-Run the commands in `apps/customer` after `eas login` and, the first time, `eas init` (which links the app to your
+Run the commands in `apps/customer` or `apps/driver` after `eas login` and, the first time, `eas init` (which links the app to your
 Expo account). Each profile reads its own EAS environment, so set the gateway there, not in code:
 
 ```bash
@@ -127,11 +180,19 @@ eas env:create --environment preview --name EXPO_PUBLIC_API_URL --value https://
 eas env:create --environment production --name EXPO_PUBLIC_API_URL --value https://<your gateway> --visibility plaintext
 ```
 
-App ids: `lk.payani.customer` (iOS bundle id and Android package).
+App ids: `lk.payani.customer` and `lk.payani.driver` (iOS bundle id and Android package).
+
+The customer app's live map uses Google Maps on Android, which needs a key in builds (Expo Go needs none; iOS uses
+Apple Maps). Create an Android Maps SDK key in Google Cloud, restricted to `lk.payani.customer`, and store it as an
+EAS secret; `app.config.ts` reads it from the environment:
+
+```bash
+eas env:create --environment production --name GOOGLE_MAPS_ANDROID_API_KEY --value <key> --visibility secret
+```
 
 ## Languages
 
 Strings are in `packages/i18n/locales/{en,ta,si}.json`. The app starts in the phone's language when it is Tamil,
-Sinhala or English, and the customer can switch in Profile; the choice is saved on the phone and in their account,
+Sinhala or English, and the user can switch in Profile (Account in the driver app); the choice is saved on the phone and in their account,
 so SMS and emails follow it. Server errors arrive as codes (for example `booking.seat_taken`) and show as
 `errors.booking_seat_taken`.

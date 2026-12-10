@@ -16,4 +16,10 @@ export const queryKeys = {
   bookings: (scope: number) => ['bookings', scope] as const,
   booking: (bookingId: string) => ['booking', bookingId] as const,
   cancellationQuote: (bookingId: string) => ['booking', bookingId, 'cancellation-quote'] as const,
+  airports: (language: string) => ['airports', language] as const,
+  transfers: (airportStopId: string, passengers: number, language: string) =>
+    ['transfers', airportStopId, passengers, language] as const,
+  hireRequests: ['hire-requests'] as const,
+  hireRequest: (requestId: string) => ['hire-requests', requestId] as const,
+  live: (tripId: string) => ['live', tripId] as const,
 };

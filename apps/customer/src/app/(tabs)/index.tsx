@@ -79,12 +79,20 @@ export default function SearchScreen() {
         <Button title={t('search.find')} icon="search" onPress={search} testID="search" />
       </Card>
 
-      <Card>
+      <Card
+        onPress={() => router.push('/hire/new')}
+        testID="hire-entry"
+        accessibilityLabel={t('search.hireTitle')}
+      >
         <View style={styles.note}>
-          <Ionicons name="airplane-outline" size={22} color={colors.textMuted} />
-          <Text variant="small" muted style={styles.noteText}>
-            {t('search.hireSoon')}
-          </Text>
+          <Ionicons name="airplane-outline" size={26} color={colors.primaryDark} />
+          <View style={styles.noteText}>
+            <Text variant="label">{t('search.hireTitle')}</Text>
+            <Text variant="small" muted>
+              {t('search.hireText')}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
         </View>
       </Card>
     </Screen>

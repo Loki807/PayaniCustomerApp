@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BookingStatus, PaymentMethod, PaymentState, unwrap, type BookingResponse } from '@payani/api';
+import { useCountdown } from '@payani/core';
 import {
   Badge,
   Button,
@@ -28,6 +29,7 @@ import { TicketCard } from '@/components/TicketCard';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { formatCountdown, formatDateTime, formatMoney } from '@/lib/format';
+import { canTrackLive } from '@/lib/hire';
 import {
   bookingStatusLabel,
   bookingStatusTone,
@@ -37,7 +39,6 @@ import {
 } from '@/lib/labels';
 import { displayPhone } from '@/lib/phone';
 import { queryKeys } from '@/lib/query';
-import { useCountdown } from '@/lib/use-countdown';
 
 /** Waiting for PayHere's confirmation polls every few seconds for up to two minutes. */
 const confirmationPollMs = 3000;
@@ -128,6 +129,21 @@ export default function BookingScreen() {
           value={data.dropPointName ?? t('booking.atStop', { stop: data.toStopName ?? '' })}
         />
       </Card>
+
+      {canTrackLive(data) && (
+        <Button
+          title={t('live.track')}
+          icon="navigate-outline"
+          variant="secondary"
+          onPress={() =>
+            router.push({
+              pathname: '/live/[tripId]',
+              params: { tripId: data.tripId, label: data.operatorName ?? data.reference },
+            })
+          }
+          testID="track-live"
+        />
+      )}
 
       <View style={styles.section}>
         <Text variant="title">{t('booking.tickets')}</Text>

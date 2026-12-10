@@ -1,4 +1,5 @@
 import { unwrap, type RequestOtpResponse } from '@payani/api';
+import { useCountdown } from '@payani/core';
 import { Button, colors, Screen, spacing, Text, TextField } from '@payani/ui';
 import { useMutation } from '@tanstack/react-query';
 import Constants from 'expo-constants';
@@ -11,7 +12,6 @@ import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { formatCountdown } from '@/lib/format';
 import { displayPhone, normalizePhone } from '@/lib/phone';
-import { useCountdown } from '@/lib/use-countdown';
 import { useSession } from '@/stores/session';
 
 type Step = 'phone' | 'code' | 'name';
