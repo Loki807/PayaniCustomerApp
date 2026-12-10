@@ -7,6 +7,9 @@ The Payani customer app and driver app (Expo, React Native) and the shared packa
   airport transfer and accept an operator's quote (or a fixed airport price), and follow their vehicle live on a map.
 - **Owners and drivers** see the day's trips and hire jobs, start and end them, scan QR tickets, mark no-shows and
   cash, and share the vehicle's GPS with passengers. Owners send quotes for hire requests.
+- **New owners** sign in to the driver app and apply: business details, bank account, NIC and other documents
+  (camera or file), vehicles and drivers. After approval they manage their schedules and see their earnings and
+  weekly payouts.
 
 Both apps speak Tamil, English and Sinhala.
 
@@ -17,7 +20,7 @@ The backend lives in the PayaniBacend repository; this app talks only to its API
 | Path            | What it is                                                                                   |
 | --------------- | -------------------------------------------------------------------------------------------- |
 | `apps/customer` | The customer app: Expo SDK 57, Expo Router, TanStack Query, Zustand, react-hook-form + zod   |
-| `apps/driver`   | The driver and owner app: trips, passengers, QR scan (expo-camera), background GPS           |
+| `apps/driver`   | The driver and owner app: trips, QR scan, GPS, owner sign-up, schedules, earnings            |
 | `packages/core` | App plumbing both apps share: session store, secure storage, errors, formatting, labels      |
 | `packages/api`  | Typed API client generated from the backend's OpenAPI documents (openapi-typescript + fetch) |
 | `packages/ui`   | Screen, buttons, text, cards, chips, option lists, steppers and the theme shared by the apps |
@@ -86,7 +89,20 @@ Driver app (same code `123456`):
 | Demo owner  | `077 000 0020` (+94770000020) | Yarl Express: every trip and hire job, the Requests tab to quote, start and end trips |
 | Demo driver | `077 000 0030` (+94770000030) | Trips assigned to them or not yet assigned, hire jobs; no quoting                     |
 
-A customer number is refused in the driver app with a message to use the customer app.
+Any other number can sign in to the driver app and apply as an owner (see below).
+
+### Owner sign-up, schedules and earnings
+
+1. Sign in to the driver app with a new number (in development the code is in the Notification Service log,
+   `DEV SMS`). The app shows the owner application: fill in the business details and tap **Send application**.
+2. The progress screen lists what is missing: upload the NIC (and business registration for a company), add the
+   bank account, add a vehicle with its registration, insurance and revenue licence (and route permit for a bus), and optionally drivers with their licence and NIC.
+3. In the admin panel (Approvals) accept the documents and approve the owner. In the driver app tap
+   **Check again**: the owner tabs appear.
+4. **Schedules**: create a schedule on a route (days, departure time, duration, seat price), edit it, switch it
+   off, or change one upcoming trip's price. Trips are generated nightly from active schedules.
+5. **Earnings**: this week, last week or this month: fares, commission, refunds and cash you collected, your share,
+   the open balance, and each weekly payout with its bank reference once Finance has paid it.
 
 ### Trying a trip day
 
@@ -166,12 +182,12 @@ PAYANI_API_URL=http://localhost:5100 pnpm --filter @payani/api test:live
 ## When the backend API changes
 
 ```bash
-pnpm --filter @payani/api download   # saves Identity, Trip, Booking, Payment, Tracking and Notification OpenAPI docs (5101, 5103-5107)
+pnpm --filter @payani/api download   # saves Identity, Fleet, Trip, Booking, Payment, Tracking and Notification OpenAPI docs (5101-5107)
 pnpm api:generate                    # regenerates packages/api/src/generated
 pnpm typecheck                       # shows every screen the change touches
 ```
 
-Other service addresses: `IDENTITY_URL`, `TRIP_URL`, `BOOKING_URL`, `PAYMENT_URL`, `TRACKING_URL`, `NOTIFICATION_URL`. Admin, simulator
+Other service addresses: `IDENTITY_URL`, `FLEET_URL`, `TRIP_URL`, `BOOKING_URL`, `PAYMENT_URL`, `TRACKING_URL`, `NOTIFICATION_URL`. Admin, simulator
 and webhook endpoints are left out of the client; customer, owner and driver endpoints are kept (types only, so they
 add nothing to the app bundles). Live tracking uses the SignalR hub `/hubs/tracking` through the gateway
 (`watchTrip` in `packages/api`).
