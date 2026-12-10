@@ -4,6 +4,7 @@ import { ApiError, networkError, toApiError } from './errors';
 import type { paths as BookingPaths } from './generated/booking';
 import type { components as IdentityComponents, paths as IdentityPaths } from './generated/identity';
 import type { paths as PaymentPaths } from './generated/payment';
+import type { paths as TrackingPaths } from './generated/tracking';
 import type { paths as TripPaths } from './generated/trip';
 import { accessTokenExpiring, refreshTokenValid, type AuthTokens, type TokenStore } from './session';
 
@@ -27,6 +28,11 @@ export interface PayaniApi {
   trip: Client<TripPaths>;
   booking: Client<BookingPaths>;
   payment: Client<PaymentPaths>;
+  tracking: Client<TrackingPaths>;
+  /** The gateway address without a trailing slash, for the live-tracking hub. */
+  baseUrl: string;
+  /** A current access token (refreshed first when it is about to expire), or null when signed out. */
+  accessToken(): Promise<string | null>;
   /** Exchanges the refresh token for new tokens now (single flight). Resolves false when signed out. */
   refresh(): Promise<boolean>;
 }
@@ -141,12 +147,26 @@ export function createPayaniApi(options: PayaniApiOptions): PayaniApi {
     }
   }
 
+  async function accessToken(): Promise<string | null> {
+    const tokens = options.tokens.get();
+    if (!tokens) {
+      return null;
+    }
+    if (accessTokenExpiring(tokens)) {
+      await refresh();
+    }
+    return options.tokens.get()?.accessToken ?? null;
+  }
+
   const clientOptions = { baseUrl, fetch: send };
   return {
     identity: createClient<IdentityPaths>(clientOptions),
     trip: createClient<TripPaths>(clientOptions),
     booking: createClient<BookingPaths>(clientOptions),
     payment: createClient<PaymentPaths>(clientOptions),
+    tracking: createClient<TrackingPaths>(clientOptions),
+    baseUrl,
+    accessToken,
     refresh,
   };
 }

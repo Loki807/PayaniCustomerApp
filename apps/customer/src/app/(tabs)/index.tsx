@@ -1,13 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { TripType } from '@payani/api';
-import { Button, Card, colors, radius, Segmented, spacing, Text } from '@payani/ui';
+import { Button, Card, colors, radius, Screen, Segmented, spacing, Text } from '@payani/ui';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { DateStrip } from '@/components/DateStrip';
-import { Screen } from '@/components/Screen';
 import { useSearch, type SearchTripType, type StopChoice } from '@/stores/search';
 
 export default function SearchScreen() {
@@ -80,12 +79,20 @@ export default function SearchScreen() {
         <Button title={t('search.find')} icon="search" onPress={search} testID="search" />
       </Card>
 
-      <Card>
+      <Card
+        onPress={() => router.push('/hire/new')}
+        testID="hire-entry"
+        accessibilityLabel={t('search.hireTitle')}
+      >
         <View style={styles.note}>
-          <Ionicons name="airplane-outline" size={22} color={colors.textMuted} />
-          <Text variant="small" muted style={styles.noteText}>
-            {t('search.hireSoon')}
-          </Text>
+          <Ionicons name="airplane-outline" size={26} color={colors.primaryDark} />
+          <View style={styles.noteText}>
+            <Text variant="label">{t('search.hireTitle')}</Text>
+            <Text variant="small" muted>
+              {t('search.hireText')}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
         </View>
       </Card>
     </Screen>

@@ -1,7 +1,8 @@
-import { colors, spacing } from '@payani/ui';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { colors, spacing } from './theme';
 
 export interface ScreenProps {
   children: ReactNode;

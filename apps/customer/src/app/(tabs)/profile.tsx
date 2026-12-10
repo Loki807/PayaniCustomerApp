@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { unwrap } from '@payani/api';
 import { languages, type LanguageCode } from '@payani/i18n';
-import { Button, Card, colors, LoadingView, spacing, Text, TextField } from '@payani/ui';
+import { Button, Card, colors, LoadingView, OptionList, Screen, spacing, Text, TextField } from '@payani/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -9,8 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { z } from 'zod';
 
-import { OptionList } from '@/components/OptionList';
-import { Screen } from '@/components/Screen';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { displayPhone } from '@/lib/phone';

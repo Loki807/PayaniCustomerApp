@@ -332,6 +332,34 @@
         }
       }
     },
+    "/api/booking/trips/{tripId}/travelling": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "204 when I have a confirmed or completed booking on this trip (Tracking Service asks before showing the live map)",
+        "operationId": "getTripsByTripIdTravelling",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/booking/bookings": {
       "post": {
         "tags": [
@@ -685,6 +713,803 @@
         }
       }
     },
+    "/api/booking/fleet/trips/{tripId}/passengers": {
+      "get": {
+        "tags": [
+          "Driver app: boarding"
+        ],
+        "summary": "Passenger list of a trip or hire job, with boarding counts and cash to collect",
+        "operationId": "getFleetTripsByTripIdPassengers",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripManifest"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/trips/{tripId}/scan": {
+      "post": {
+        "tags": [
+          "Driver app: boarding"
+        ],
+        "summary": "Check a QR e-ticket and board its passenger",
+        "operationId": "postFleetTripsByTripIdScan",
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanTicketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/passengers/{passengerId}/board": {
+      "post": {
+        "tags": [
+          "Driver app: boarding"
+        ],
+        "summary": "Board a passenger without scanning",
+        "operationId": "postFleetPassengersByPassengerIdBoard",
+        "parameters": [
+          {
+            "name": "passengerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManifestPassenger"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/passengers/{passengerId}/no-show": {
+      "post": {
+        "tags": [
+          "Driver app: boarding"
+        ],
+        "summary": "Mark a passenger who did not turn up",
+        "operationId": "postFleetPassengersByPassengerIdNoShow",
+        "parameters": [
+          {
+            "name": "passengerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManifestPassenger"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/bookings/{bookingId}/cash-collected": {
+      "post": {
+        "tags": [
+          "Driver app: boarding"
+        ],
+        "summary": "Record the cash the driver took for a cash-to-driver booking",
+        "operationId": "postFleetBookingsByBookingIdCashCollected",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripManifest"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/hire-requests": {
+      "get": {
+        "tags": [
+          "Driver app: hire"
+        ],
+        "summary": "Requests still taking quotes, soonest pickup first",
+        "operationId": "getFleetHireRequests",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OpenHireRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/hire-requests/{requestId}/quotes": {
+      "post": {
+        "tags": [
+          "Driver app: hire"
+        ],
+        "summary": "Send a price for one of my approved vehicles",
+        "operationId": "postFleetHireRequestsByRequestIdQuotes",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendQuoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireQuoteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/quotes/{quoteId}/withdraw": {
+      "post": {
+        "tags": [
+          "Driver app: hire"
+        ],
+        "operationId": "postFleetQuotesByQuoteIdWithdraw",
+        "parameters": [
+          {
+            "name": "quoteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireQuoteResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/hire-jobs": {
+      "get": {
+        "tags": [
+          "Driver app: hire"
+        ],
+        "summary": "Accepted hires from 12 hours ago onwards, with the customer's contact details",
+        "operationId": "getFleetHireJobs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HireJob"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/hire-jobs/{bookingId}/start": {
+      "post": {
+        "tags": [
+          "Driver app: hire"
+        ],
+        "summary": "Start the hire (from 2 hours before pickup): live tracking begins",
+        "operationId": "postFleetHireJobsByBookingIdStart",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireJob"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/fleet/hire-jobs/{bookingId}/complete": {
+      "post": {
+        "tags": [
+          "Driver app: hire"
+        ],
+        "summary": "End the hire",
+        "operationId": "postFleetHireJobsByBookingIdComplete",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireJob"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/hire-requests": {
+      "post": {
+        "tags": [
+          "Hire"
+        ],
+        "summary": "Ask for a private van or an airport transfer (at least 2 hours ahead). With a TransferRateId the fixed airport price is offered at once.",
+        "operationId": "postHireRequests",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHireRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireRequestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Hire"
+        ],
+        "summary": "My hire requests, newest first, with their quotes",
+        "operationId": "getHireRequests",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultOfHireRequestResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/hire-requests/{requestId}": {
+      "get": {
+        "tags": [
+          "Hire"
+        ],
+        "operationId": "getHireRequestsByRequestId",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireRequestResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/hire-requests/{requestId}/cancel": {
+      "post": {
+        "tags": [
+          "Hire"
+        ],
+        "summary": "Withdraw a request that has not been accepted yet",
+        "operationId": "postHireRequestsByRequestIdCancel",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HireRequestResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/booking/hire-requests/{requestId}/quotes/{quoteId}/accept": {
+      "post": {
+        "tags": [
+          "Hire"
+        ],
+        "summary": "Accept a quote: creates the booking. Card bookings are paid with POST /api/payment/checkout within 30 minutes; cash bookings are confirmed at once.",
+        "operationId": "postHireRequestsByRequestIdQuotesByQuoteIdAccept",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "quoteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptQuoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/booking/trips/{tripId}/seats": {
       "get": {
         "tags": [
@@ -858,6 +1683,18 @@
   },
   "components": {
     "schemas": {
+      "AcceptQuoteRequest": {
+        "required": [
+          "paymentMethod"
+        ],
+        "type": "object",
+        "properties": {
+          "paymentMethod": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          }
+        },
+        "additionalProperties": false
+      },
       "AdminBookingListItem": {
         "required": [
           "contactName",
@@ -1408,6 +2245,89 @@
         },
         "additionalProperties": false
       },
+      "CreateHireRequest": {
+        "required": [
+          "contactName",
+          "contactPhone",
+          "direction",
+          "dropAddress",
+          "luggageCount",
+          "needsAirConditioning",
+          "passengerCount",
+          "pickupAddress",
+          "pickupAtUtc",
+          "tripType",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TransferDirection"
+          },
+          "airportStopId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "transferRateId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "pickupAddress": {
+            "type": "string"
+          },
+          "pickupLatitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "pickupLongitude": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "dropAddress": {
+            "type": "string"
+          },
+          "flightNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickupAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "passengerCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "luggageCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "needsAirConditioning": {
+            "type": "boolean"
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "contactPhone": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateHoldRequest": {
         "required": [
           "tripId"
@@ -1442,6 +2362,283 @@
           }
         },
         "additionalProperties": false
+      },
+      "HireJob": {
+        "required": [
+          "bookingId",
+          "bookingReference",
+          "bookingStatus",
+          "cashDue",
+          "contactName",
+          "contactPhone",
+          "currency",
+          "direction",
+          "dropAddress",
+          "jobStatus",
+          "luggageCount",
+          "passengerCount",
+          "paymentMethod",
+          "paymentState",
+          "pickupAddress",
+          "pickupAtUtc",
+          "price",
+          "tripId",
+          "tripType"
+        ],
+        "type": "object",
+        "properties": {
+          "bookingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tripId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bookingReference": {
+            "type": "string"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TransferDirection"
+          },
+          "pickupAddress": {
+            "type": "string"
+          },
+          "dropAddress": {
+            "type": "string"
+          },
+          "flightNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickupAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "passengerCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "luggageCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vehicleDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "contactPhone": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "bookingStatus": {
+            "$ref": "#/components/schemas/BookingStatus"
+          },
+          "jobStatus": {
+            "$ref": "#/components/schemas/InventoryStatus"
+          },
+          "paymentMethod": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "paymentState": {
+            "$ref": "#/components/schemas/PaymentState"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "cashDue": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HireQuoteResponse": {
+        "required": [
+          "currency",
+          "id",
+          "isFixedPrice",
+          "operatorName",
+          "ownerId",
+          "price",
+          "status",
+          "validUntil"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "vehicleDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isFixedPrice": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/QuoteStatus"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HireRequestResponse": {
+        "required": [
+          "contactName",
+          "contactPhone",
+          "createdAt",
+          "direction",
+          "dropAddress",
+          "expiresAt",
+          "id",
+          "luggageCount",
+          "needsAirConditioning",
+          "passengerCount",
+          "pickupAddress",
+          "pickupAtUtc",
+          "quotes",
+          "status",
+          "tripType",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TransferDirection"
+          },
+          "airportStopId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "pickupAddress": {
+            "type": "string"
+          },
+          "dropAddress": {
+            "type": "string"
+          },
+          "flightNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickupAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "passengerCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "luggageCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "needsAirConditioning": {
+            "type": "boolean"
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "contactPhone": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/HireRequestStatus"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "bookingId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HireQuoteResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HireRequestStatus": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Open",
+          "Quoted",
+          "Accepted",
+          "Cancelled",
+          "Expired"
+        ]
       },
       "HoldPrice": {
         "required": [
@@ -1576,6 +2773,112 @@
         },
         "additionalProperties": {}
       },
+      "InventoryStatus": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Open",
+          "Closed",
+          "Cancelled",
+          "Departed",
+          "Completed"
+        ]
+      },
+      "ManifestPassenger": {
+        "required": [
+          "bookingId",
+          "bookingReference",
+          "cashDue",
+          "contactName",
+          "contactPhone",
+          "fullName",
+          "gender",
+          "passengerId",
+          "paymentMethod",
+          "paymentState",
+          "phoneNumber",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "passengerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bookingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bookingReference": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          },
+          "gender": {
+            "$ref": "#/components/schemas/PassengerGender"
+          },
+          "seatNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/PassengerStatus"
+          },
+          "boardedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "fromStopName": {
+            "type": "string",
+            "nullable": true
+          },
+          "toStopName": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickupPointName": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickupAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "flightNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "paymentMethod": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "paymentState": {
+            "$ref": "#/components/schemas/PaymentState"
+          },
+          "cashDue": {
+            "type": "number",
+            "format": "double"
+          },
+          "contactName": {
+            "type": "string"
+          },
+          "contactPhone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "MyBookingsScope": {
         "enum": [
           1,
@@ -1589,6 +2892,84 @@
           "Past",
           "All"
         ]
+      },
+      "OpenHireRequest": {
+        "required": [
+          "direction",
+          "dropAddress",
+          "expiresAt",
+          "id",
+          "luggageCount",
+          "needsAirConditioning",
+          "passengerCount",
+          "pickupAddress",
+          "pickupAtUtc",
+          "quoteCount",
+          "tripType",
+          "vehicleType"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tripType": {
+            "$ref": "#/components/schemas/TripType"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/TransferDirection"
+          },
+          "airportStopId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "pickupAddress": {
+            "type": "string"
+          },
+          "dropAddress": {
+            "type": "string"
+          },
+          "flightNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "pickupAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "passengerCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "luggageCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "needsAirConditioning": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "quoteCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "myQuote": {
+            "$ref": "#/components/schemas/HireQuoteResponse"
+          }
+        },
+        "additionalProperties": false
       },
       "PagedResultOfAdminBookingListItem": {
         "required": [
@@ -1652,6 +3033,52 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/BookingListItem"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "hasNextPage": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "hasPreviousPage": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResultOfHireRequestResponse": {
+        "required": [
+          "hasNextPage",
+          "hasPreviousPage",
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totalPages"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HireRequestResponse"
             }
           },
           "page": {
@@ -1860,6 +3287,24 @@
         },
         "additionalProperties": {}
       },
+      "QuoteStatus": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Offered",
+          "Accepted",
+          "Declined",
+          "Withdrawn",
+          "Expired"
+        ]
+      },
       "RefundRuleResponse": {
         "required": [
           "minHoursBeforeDeparture",
@@ -1917,6 +3362,40 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScanResult": {
+        "required": [
+          "cashDue",
+          "otherPassengersOnBooking",
+          "passenger"
+        ],
+        "type": "object",
+        "properties": {
+          "passenger": {
+            "$ref": "#/components/schemas/ManifestPassenger"
+          },
+          "cashDue": {
+            "type": "number",
+            "format": "double"
+          },
+          "otherPassengersOnBooking": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScanTicketRequest": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -1985,6 +3464,33 @@
           "Booked"
         ]
       },
+      "SendQuoteRequest": {
+        "required": [
+          "price",
+          "validHours",
+          "vehicleId"
+        ],
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "validHours": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "TicketResponse": {
         "required": [
           "code",
@@ -2010,6 +3516,69 @@
         },
         "additionalProperties": false
       },
+      "TransferDirection": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "None",
+          "FromAirport",
+          "ToAirport"
+        ]
+      },
+      "TripManifest": {
+        "required": [
+          "boarded",
+          "cashToCollect",
+          "currency",
+          "items",
+          "noShow",
+          "passengers",
+          "tripId",
+          "waiting"
+        ],
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "passengers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "boarded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "noShow": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "waiting": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cashToCollect": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManifestPassenger"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "TripType": {
         "enum": [
           1,
@@ -2024,6 +3593,20 @@
           "SharedVan",
           "PrivateHire",
           "AirportTransfer"
+        ]
+      },
+      "VehicleType": {
+        "enum": [
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32",
+        "x-enumNames": [
+          "Bus",
+          "Van",
+          "Car"
         ]
       }
     },
@@ -2047,6 +3630,15 @@
     },
     {
       "name": "Bookings"
+    },
+    {
+      "name": "Driver app: boarding"
+    },
+    {
+      "name": "Driver app: hire"
+    },
+    {
+      "name": "Hire"
     },
     {
       "name": "Seats"

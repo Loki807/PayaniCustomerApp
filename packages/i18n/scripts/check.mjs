@@ -1,5 +1,5 @@
 // Checks that ta.json and si.json have exactly the keys of en.json, with the same {{placeholders}},
-// and that the customer app uses no key that en.json lacks.
+// and that the apps use no key that en.json lacks.
 import { readFile, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,7 +68,7 @@ async function* sourceFiles(dir) {
 }
 
 const used = new Set();
-for (const app of ['customer']) {
+for (const app of ['customer', 'driver']) {
   for await (const file of sourceFiles(join(root, '..', '..', 'apps', app, 'src'))) {
     const source = await readFile(file, 'utf8');
     for (const match of source.matchAll(/\bt\(\s*'([a-zA-Z0-9_.]+)'/g)) used.add(match[1]);

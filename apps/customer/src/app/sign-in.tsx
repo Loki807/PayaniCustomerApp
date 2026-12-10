@@ -1,5 +1,6 @@
 import { unwrap, type RequestOtpResponse } from '@payani/api';
-import { Button, colors, spacing, Text, TextField } from '@payani/ui';
+import { useCountdown } from '@payani/core';
+import { Button, colors, Screen, spacing, Text, TextField } from '@payani/ui';
 import { useMutation } from '@tanstack/react-query';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
@@ -7,12 +8,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { Screen } from '@/components/Screen';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { formatCountdown } from '@/lib/format';
 import { displayPhone, normalizePhone } from '@/lib/phone';
-import { useCountdown } from '@/lib/use-countdown';
 import { useSession } from '@/stores/session';
 
 type Step = 'phone' | 'code' | 'name';

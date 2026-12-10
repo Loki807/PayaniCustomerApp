@@ -86,6 +86,260 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/booking/fleet/bookings/{bookingId}/cash-collected": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record the cash the driver took for a cash-to-driver booking */
+        post: operations["postFleetBookingsByBookingIdCashCollected"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/hire-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Accepted hires from 12 hours ago onwards, with the customer's contact details */
+        get: operations["getFleetHireJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/hire-jobs/{bookingId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End the hire */
+        post: operations["postFleetHireJobsByBookingIdComplete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/hire-jobs/{bookingId}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start the hire (from 2 hours before pickup): live tracking begins */
+        post: operations["postFleetHireJobsByBookingIdStart"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/hire-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Requests still taking quotes, soonest pickup first */
+        get: operations["getFleetHireRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/hire-requests/{requestId}/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a price for one of my approved vehicles */
+        post: operations["postFleetHireRequestsByRequestIdQuotes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/passengers/{passengerId}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Board a passenger without scanning */
+        post: operations["postFleetPassengersByPassengerIdBoard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/passengers/{passengerId}/no-show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a passenger who did not turn up */
+        post: operations["postFleetPassengersByPassengerIdNoShow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/quotes/{quoteId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["postFleetQuotesByQuoteIdWithdraw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/trips/{tripId}/passengers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Passenger list of a trip or hire job, with boarding counts and cash to collect */
+        get: operations["getFleetTripsByTripIdPassengers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/fleet/trips/{tripId}/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check a QR e-ticket and board its passenger */
+        post: operations["postFleetTripsByTripIdScan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/hire-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My hire requests, newest first, with their quotes */
+        get: operations["getHireRequests"];
+        put?: never;
+        /** Ask for a private van or an airport transfer (at least 2 hours ahead). With a TransferRateId the fixed airport price is offered at once. */
+        post: operations["postHireRequests"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/hire-requests/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHireRequestsByRequestId"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/hire-requests/{requestId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw a request that has not been accepted yet */
+        post: operations["postHireRequestsByRequestIdCancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/booking/hire-requests/{requestId}/quotes/{quoteId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a quote: creates the booking. Card bookings are paid with POST /api/payment/checkout within 30 minutes; cash bookings are confirmed at once. */
+        post: operations["postHireRequestsByRequestIdQuotesByQuoteIdAccept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/booking/holds": {
         parameters: {
             query?: never;
@@ -154,10 +408,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/booking/trips/{tripId}/travelling": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 204 when I have a confirmed or completed booking on this trip (Tracking Service asks before showing the live map) */
+        get: operations["getTripsByTripIdTravelling"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcceptQuoteRequest: {
+            paymentMethod: components["schemas"]["PaymentMethod"];
+        };
         AdminBookingListItem: {
             contactName: string;
             contactPhone: string;
@@ -324,6 +598,32 @@ export interface components {
             pickupPointId?: string | null;
             promoCode?: string | null;
         };
+        CreateHireRequest: {
+            /** Format: uuid */
+            airportStopId?: string | null;
+            contactName: string;
+            contactPhone: string;
+            direction: components["schemas"]["TransferDirection"];
+            dropAddress: string;
+            flightNumber?: string | null;
+            /** Format: int32 */
+            luggageCount: number;
+            needsAirConditioning: boolean;
+            notes?: string | null;
+            /** Format: int32 */
+            passengerCount: number;
+            pickupAddress: string;
+            /** Format: date-time */
+            pickupAtUtc: string;
+            /** Format: double */
+            pickupLatitude?: number | null;
+            /** Format: double */
+            pickupLongitude?: number | null;
+            /** Format: uuid */
+            transferRateId?: string | null;
+            tripType: components["schemas"]["TripType"];
+            vehicleType: components["schemas"]["VehicleType"];
+        };
         CreateHoldRequest: {
             /** Format: uuid */
             fromStopId?: string | null;
@@ -335,6 +635,90 @@ export interface components {
             /** Format: uuid */
             tripId: string;
         };
+        HireJob: {
+            /** Format: uuid */
+            bookingId: string;
+            bookingReference: string;
+            bookingStatus: components["schemas"]["BookingStatus"];
+            /** Format: double */
+            cashDue: number;
+            contactName: string;
+            contactPhone: string;
+            currency: string;
+            direction: components["schemas"]["TransferDirection"];
+            dropAddress: string;
+            flightNumber?: string | null;
+            jobStatus: components["schemas"]["InventoryStatus"];
+            /** Format: int32 */
+            luggageCount: number;
+            notes?: string | null;
+            /** Format: int32 */
+            passengerCount: number;
+            paymentMethod: components["schemas"]["PaymentMethod"];
+            paymentState: components["schemas"]["PaymentState"];
+            pickupAddress: string;
+            /** Format: date-time */
+            pickupAtUtc: string;
+            /** Format: double */
+            price: number;
+            /** Format: uuid */
+            tripId: string;
+            tripType: components["schemas"]["TripType"];
+            vehicleDescription?: string | null;
+        };
+        HireQuoteResponse: {
+            currency: string;
+            /** Format: uuid */
+            id: string;
+            isFixedPrice: boolean;
+            message?: string | null;
+            operatorName: string;
+            /** Format: uuid */
+            ownerId: string;
+            /** Format: double */
+            price: number;
+            status: components["schemas"]["QuoteStatus"];
+            /** Format: date-time */
+            validUntil: string;
+            vehicleDescription?: string | null;
+            /** Format: uuid */
+            vehicleId?: string | null;
+        };
+        HireRequestResponse: {
+            /** Format: uuid */
+            airportStopId?: string | null;
+            /** Format: uuid */
+            bookingId?: string | null;
+            contactName: string;
+            contactPhone: string;
+            /** Format: date-time */
+            createdAt: string;
+            direction: components["schemas"]["TransferDirection"];
+            dropAddress: string;
+            /** Format: date-time */
+            expiresAt: string;
+            flightNumber?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            luggageCount: number;
+            needsAirConditioning: boolean;
+            notes?: string | null;
+            /** Format: int32 */
+            passengerCount: number;
+            pickupAddress: string;
+            /** Format: date-time */
+            pickupAtUtc: string;
+            quotes: components["schemas"]["HireQuoteResponse"][];
+            status: components["schemas"]["HireRequestStatus"];
+            tripType: components["schemas"]["TripType"];
+            vehicleType: components["schemas"]["VehicleType"];
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        HireRequestStatus: 1 | 2 | 3 | 4 | 5;
         HoldPrice: {
             /** Format: double */
             bookingFee: number;
@@ -383,7 +767,62 @@ export interface components {
          * Format: int32
          * @enum {integer}
          */
+        InventoryStatus: 1 | 2 | 3 | 4 | 5;
+        ManifestPassenger: {
+            /** Format: date-time */
+            boardedAt?: string | null;
+            /** Format: uuid */
+            bookingId: string;
+            bookingReference: string;
+            /** Format: double */
+            cashDue: number;
+            contactName: string;
+            contactPhone: string;
+            flightNumber?: string | null;
+            fromStopName?: string | null;
+            fullName: string;
+            gender: components["schemas"]["PassengerGender"];
+            /** Format: uuid */
+            passengerId: string;
+            paymentMethod: components["schemas"]["PaymentMethod"];
+            paymentState: components["schemas"]["PaymentState"];
+            phoneNumber: string;
+            pickupAddress?: string | null;
+            pickupPointName?: string | null;
+            seatNumber?: string | null;
+            status: components["schemas"]["PassengerStatus"];
+            toStopName?: string | null;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
         MyBookingsScope: 1 | 2 | 3;
+        OpenHireRequest: {
+            /** Format: uuid */
+            airportStopId?: string | null;
+            direction: components["schemas"]["TransferDirection"];
+            dropAddress: string;
+            /** Format: date-time */
+            expiresAt: string;
+            flightNumber?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            luggageCount: number;
+            myQuote?: components["schemas"]["HireQuoteResponse"];
+            needsAirConditioning: boolean;
+            notes?: string | null;
+            /** Format: int32 */
+            passengerCount: number;
+            pickupAddress: string;
+            /** Format: date-time */
+            pickupAtUtc: string;
+            /** Format: int32 */
+            quoteCount: number;
+            tripType: components["schemas"]["TripType"];
+            vehicleType: components["schemas"]["VehicleType"];
+        };
         PagedResultOfAdminBookingListItem: {
             readonly hasNextPage: boolean;
             readonly hasPreviousPage: boolean;
@@ -401,6 +840,19 @@ export interface components {
             readonly hasNextPage: boolean;
             readonly hasPreviousPage: boolean;
             items: components["schemas"]["BookingListItem"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            readonly totalPages: number;
+        };
+        PagedResultOfHireRequestResponse: {
+            readonly hasNextPage: boolean;
+            readonly hasPreviousPage: boolean;
+            items: components["schemas"]["HireRequestResponse"][];
             /** Format: int32 */
             page: number;
             /** Format: int32 */
@@ -464,6 +916,11 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        QuoteStatus: 1 | 2 | 3 | 4 | 5;
         RefundRuleResponse: {
             /** Format: int32 */
             minHoursBeforeDeparture: number;
@@ -482,6 +939,16 @@ export interface components {
             ownerReply?: string | null;
             /** Format: int32 */
             rating: number;
+        };
+        ScanResult: {
+            /** Format: double */
+            cashDue: number;
+            /** Format: int32 */
+            otherPassengersOnBooking: number;
+            passenger: components["schemas"]["ManifestPassenger"];
+        };
+        ScanTicketRequest: {
+            code: string;
         };
         SeatMapResponse: {
             /** Format: int32 */
@@ -502,6 +969,15 @@ export interface components {
          * @enum {integer}
          */
         SeatStatus: 1 | 2 | 3;
+        SendQuoteRequest: {
+            message?: string | null;
+            /** Format: double */
+            price: number;
+            /** Format: int32 */
+            validHours: number;
+            /** Format: uuid */
+            vehicleId: string;
+        };
         TicketResponse: {
             code: string;
             isVoid: boolean;
@@ -513,7 +989,33 @@ export interface components {
          * Format: int32
          * @enum {integer}
          */
+        TransferDirection: 0 | 1 | 2;
+        TripManifest: {
+            /** Format: int32 */
+            boarded: number;
+            /** Format: double */
+            cashToCollect: number;
+            currency: string;
+            items: components["schemas"]["ManifestPassenger"][];
+            /** Format: int32 */
+            noShow: number;
+            /** Format: int32 */
+            passengers: number;
+            /** Format: uuid */
+            tripId: string;
+            /** Format: int32 */
+            waiting: number;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
         TripType: 1 | 2 | 3 | 4;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        VehicleType: 1 | 2 | 3;
     };
     responses: never;
     parameters: never;
@@ -784,6 +1286,604 @@ export interface operations {
             };
         };
     };
+    postFleetBookingsByBookingIdCashCollected: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TripManifest"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getFleetHireJobs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireJob"][];
+                };
+            };
+        };
+    };
+    postFleetHireJobsByBookingIdComplete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireJob"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postFleetHireJobsByBookingIdStart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bookingId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireJob"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getFleetHireRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenHireRequest"][];
+                };
+            };
+        };
+    };
+    postFleetHireRequestsByRequestIdQuotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendQuoteRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireQuoteResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postFleetPassengersByPassengerIdBoard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                passengerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManifestPassenger"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postFleetPassengersByPassengerIdNoShow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                passengerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManifestPassenger"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postFleetQuotesByQuoteIdWithdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quoteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireQuoteResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getFleetTripsByTripIdPassengers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tripId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TripManifest"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postFleetTripsByTripIdScan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tripId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScanTicketRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScanResult"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getHireRequests: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedResultOfHireRequestResponse"];
+                };
+            };
+        };
+    };
+    postHireRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateHireRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireRequestResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getHireRequestsByRequestId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireRequestResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postHireRequestsByRequestIdCancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HireRequestResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    postHireRequestsByRequestIdQuotesByQuoteIdAccept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                quoteId: string;
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptQuoteRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookingResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     postHolds: {
         parameters: {
             query?: {
@@ -918,6 +2018,33 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
+            };
+        };
+    };
+    getTripsByTripIdTravelling: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tripId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

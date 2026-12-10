@@ -73,6 +73,9 @@ function AppStack() {
       <Stack.Screen name="checkout" options={{ title: t('checkout.title') }} />
       <Stack.Screen name="pay/[bookingId]" options={{ title: t('pay.title'), gestureEnabled: false }} />
       <Stack.Screen name="booking/[bookingId]" options={{ title: t('booking.title') }} />
+      <Stack.Screen name="hire/new" options={{ title: t('hire.title') }} />
+      <Stack.Screen name="hire/[requestId]" options={{ title: t('hire.requestTitle') }} />
+      <Stack.Screen name="live/[tripId]" options={{ title: t('live.title') }} />
       <Stack.Screen name="passengers/index" options={{ title: t('passengers.title') }} />
       <Stack.Screen
         name="passengers/edit"

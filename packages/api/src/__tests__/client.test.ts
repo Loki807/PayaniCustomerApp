@@ -164,3 +164,23 @@ describe('createPayaniApi', () => {
     });
   });
 });
+
+describe('accessToken', () => {
+  it('refreshes an expiring token before handing it out', async () => {
+    const store = memoryTokenStore(tokens('old', 0));
+    const api = createPayaniApi({
+      baseUrl: base,
+      tokens: store,
+      language: () => 'en',
+      fetch: async () => json(200, authResponse('new')),
+    });
+
+    expect(await api.accessToken()).toBe('new');
+  });
+
+  it('is null when signed out', async () => {
+    const api = createPayaniApi({ baseUrl: base, tokens: memoryTokenStore(), language: () => 'en' });
+
+    expect(await api.accessToken()).toBeNull();
+  });
+});

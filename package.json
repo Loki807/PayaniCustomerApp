@@ -7,6 +7,7 @@
   },
   "scripts": {
     "start": "pnpm --filter @payani/customer start",
+    "start:driver": "pnpm --filter @payani/driver start",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "test": "turbo run test",

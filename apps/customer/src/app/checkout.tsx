@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { PassengerGender, PaymentMethod, unwrap, type SavedPassengerResponse } from '@payani/api';
+import { useCountdown } from '@payani/core';
 import {
   Button,
   Card,
@@ -7,7 +8,9 @@ import {
   colors,
   Divider,
   MessageView,
+  OptionList,
   Row,
+  Screen,
   Segmented,
   spacing,
   Text,
@@ -21,15 +24,12 @@ import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
 
 import { HoldBanner } from '@/components/HoldBanner';
-import { OptionList } from '@/components/OptionList';
-import { Screen } from '@/components/Screen';
 import { api } from '@/lib/api';
 import { cashAllowed, checkoutSchema, toBookingRequest, type CheckoutForm } from '@/lib/checkout-form';
 import { errorMessage, isApiError } from '@/lib/errors';
 import { formatDateTime, formatMoney } from '@/lib/format';
 import { displayPhone } from '@/lib/phone';
 import { queryKeys } from '@/lib/query';
-import { useCountdown } from '@/lib/use-countdown';
 import { useCheckout } from '@/stores/checkout';
 import { useSession } from '@/stores/session';
 
