@@ -35,6 +35,22 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="schedules"
+        options={{
+          href: owner ? undefined : null,
+          title: t('driver.tabs.schedules'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="earnings"
+        options={{
+          href: owner ? undefined : null,
+          title: t('driver.tabs.earnings'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="wallet-outline" color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
         name="account"
         options={{
           title: t('driver.tabs.account'),

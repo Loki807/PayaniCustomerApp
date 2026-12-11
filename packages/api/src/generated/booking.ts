@@ -635,6 +635,33 @@ export interface components {
             /** Format: uuid */
             tripId: string;
         };
+        CreatePromoCodeRequest: {
+            code: string;
+            description: string;
+            discountType: components["schemas"]["DiscountType"];
+            /** Format: double */
+            maxDiscount?: number | null;
+            /** Format: double */
+            minOrderAmount?: number | null;
+            /** Format: int32 */
+            perUserLimit: number;
+            /** Format: uuid */
+            routeId?: string | null;
+            tripType?: components["schemas"]["TripType"];
+            /** Format: int32 */
+            usageLimit?: number | null;
+            /** Format: date-time */
+            validFrom: string;
+            /** Format: date-time */
+            validTo: string;
+            /** Format: double */
+            value: number;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        DiscountType: 1 | 2;
         HireJob: {
             /** Format: uuid */
             bookingId: string;
@@ -862,6 +889,19 @@ export interface components {
             /** Format: int32 */
             readonly totalPages: number;
         };
+        PagedResultOfPromoCodeResponse: {
+            readonly hasNextPage: boolean;
+            readonly hasPreviousPage: boolean;
+            items: components["schemas"]["PromoCodeResponse"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+            /** Format: int32 */
+            readonly totalPages: number;
+        };
         /**
          * Format: int32
          * @enum {integer}
@@ -915,6 +955,46 @@ export interface components {
             type?: string | null;
         } & {
             [key: string]: unknown;
+        };
+        PromoCodeResponse: {
+            code: string;
+            description: string;
+            discountType: components["schemas"]["DiscountType"];
+            /** Format: uuid */
+            id: string;
+            isActive: boolean;
+            /** Format: double */
+            maxDiscount?: number | null;
+            /** Format: double */
+            minOrderAmount?: number | null;
+            /** Format: int32 */
+            perUserLimit: number;
+            /** Format: uuid */
+            routeId?: string | null;
+            /** Format: double */
+            totalDiscount: number;
+            tripType?: components["schemas"]["TripType"];
+            /** Format: int32 */
+            usageLimit?: number | null;
+            /** Format: int32 */
+            usedCount: number;
+            /** Format: date-time */
+            validFrom: string;
+            /** Format: date-time */
+            validTo: string;
+            /** Format: double */
+            value: number;
+        };
+        PromoRedemptionResponse: {
+            /** Format: uuid */
+            bookingId: string;
+            bookingReference?: string | null;
+            /** Format: double */
+            discountAmount: number;
+            /** Format: date-time */
+            redeemedAt: string;
+            /** Format: uuid */
+            userId: string;
         };
         /**
          * Format: int32
@@ -1011,6 +1091,17 @@ export interface components {
          * @enum {integer}
          */
         TripType: 1 | 2 | 3 | 4;
+        UpdatePromoCodeRequest: {
+            description: string;
+            /** Format: double */
+            maxDiscount?: number | null;
+            /** Format: int32 */
+            perUserLimit: number;
+            /** Format: int32 */
+            usageLimit?: number | null;
+            /** Format: date-time */
+            validTo: string;
+        };
         /**
          * Format: int32
          * @enum {integer}

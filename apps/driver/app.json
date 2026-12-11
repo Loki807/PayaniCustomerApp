@@ -61,7 +61,16 @@
           "color": "#047857",
           "defaultChannel": "default"
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Payani Driver uses the camera to photograph your licences and vehicle papers for approval.",
+          "photosPermission": "Payani Driver lets you choose photos of your licences and vehicle papers for approval.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-document-picker"
     ],
     "experiments": {
       "typedRoutes": true,

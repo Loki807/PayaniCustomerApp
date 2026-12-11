@@ -9,6 +9,23 @@ export const BookingStatus = {
 } as const;
 export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus];
 
+export const CampaignAudience = {
+  AllCustomers: 1,
+  AllDrivers: 2,
+  AllOwners: 3,
+  CustomersOfRoute: 4,
+} as const;
+export type CampaignAudience = (typeof CampaignAudience)[keyof typeof CampaignAudience];
+
+export const CampaignStatus = {
+  Draft: 1,
+  Scheduled: 2,
+  Sending: 3,
+  Sent: 4,
+  Cancelled: 5,
+} as const;
+export type CampaignStatus = (typeof CampaignStatus)[keyof typeof CampaignStatus];
+
 export const DaysOfWeek = {
   None: 0,
   Monday: 1,
@@ -29,6 +46,39 @@ export const DevicePlatform = {
   Ios: 2,
 } as const;
 export type DevicePlatform = (typeof DevicePlatform)[keyof typeof DevicePlatform];
+
+export const DiscountType = {
+  Percent: 1,
+  FixedAmount: 2,
+} as const;
+export type DiscountType = (typeof DiscountType)[keyof typeof DiscountType];
+
+export const DocumentStatus = {
+  Pending: 1,
+  Accepted: 2,
+  Rejected: 3,
+} as const;
+export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus];
+
+export const DocumentSubject = {
+  Owner: 1,
+  Vehicle: 2,
+  Driver: 3,
+} as const;
+export type DocumentSubject = (typeof DocumentSubject)[keyof typeof DocumentSubject];
+
+export const DocumentType = {
+  NationalIdentityCard: 1,
+  BusinessRegistration: 2,
+  VehicleRegistration: 3,
+  RoutePermit: 4,
+  Insurance: 5,
+  RevenueLicence: 6,
+  DrivingLicence: 7,
+  VehiclePhoto: 8,
+  Other: 99,
+} as const;
+export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType];
 
 export const Gender = {
   Unspecified: 0,
@@ -94,6 +144,12 @@ export const NotificationChannel = {
 } as const;
 export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel];
 
+export const OwnerType = {
+  Individual: 1,
+  Company: 2,
+} as const;
+export type OwnerType = (typeof OwnerType)[keyof typeof OwnerType];
+
 export const PassengerGender = {
   Unspecified: 0,
   Female: 1,
@@ -143,6 +199,15 @@ export const PaymentStatus = {
 } as const;
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus];
 
+export const PayoutStatus = {
+  Draft: 1,
+  Approved: 2,
+  Paid: 3,
+  Failed: 4,
+  Cancelled: 5,
+} as const;
+export type PayoutStatus = (typeof PayoutStatus)[keyof typeof PayoutStatus];
+
 export const PriceAdjustmentType = {
   Percent: 1,
   FixedAmount: 2,
@@ -165,6 +230,14 @@ export const RefundStatus = {
   Failed: 4,
 } as const;
 export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus];
+
+export const ReviewStatus = {
+  PendingReview: 1,
+  Approved: 2,
+  Rejected: 3,
+  Suspended: 4,
+} as const;
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus];
 
 export const SeatStatus = {
   Available: 1,

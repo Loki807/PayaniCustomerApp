@@ -1,13 +1,16 @@
+import { DocumentSubject } from '@payani/api';
 import { languages, type LanguageCode } from '@payani/i18n';
-import { displayPhone, errorMessage, unregisterPush } from '@payani/core';
-import { Button, Card, colors, OptionList, Screen, Text } from '@payani/ui';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { displayPhone, errorMessage } from '@payani/core';
+import { Card, colors, OptionList, Screen, Text } from '@payani/ui';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { api } from '@/lib/api';
-import { stopTripGps } from '@/lib/gps';
-import { pushOptions } from '@/lib/push';
+import { LinkRow } from '@/components/LinkRow';
+import { SignOutButton } from '@/components/SignOutButton';
+import { fetchMyOwner } from '@/lib/my-owner';
+import { queryKeys } from '@/lib/query';
 import { isOwner } from '@/lib/roles';
 import { useLanguage } from '@/lib/use-language';
 import { useSession } from '@/stores/session';
@@ -22,6 +25,7 @@ export default function AccountScreen() {
         {user && <Text muted>{displayPhone(user.phoneNumber)}</Text>}
         <Text variant="small">{isOwner(user) ? t('driver.account.owner') : t('driver.account.driver')}</Text>
       </Card>
+      {isOwner(user) && <BusinessCard />}
       <LanguageCard />
       <Card>
         <Text variant="label">{t('profile.help')}</Text>
@@ -29,7 +33,7 @@ export default function AccountScreen() {
           {t('driver.account.help')}
         </Text>
       </Card>
-      <SignOut />
+      <SignOutButton />
     </Screen>
   );
 }
@@ -59,36 +63,63 @@ function LanguageCard() {
   );
 }
 
-function SignOut() {
+/** The owner's business: details, papers, vehicles, drivers and the payout bank account. */
+function BusinessCard() {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
-  const signOut = useMutation({
-    mutationFn: async () => {
-      // Location sharing needs the session: stop it before the tokens go.
-      await stopTripGps();
-      const tokens = useSession.getState().tokens;
-      if (tokens) {
-        await unregisterPush(pushOptions).catch(() => undefined);
-        await api.identity
-          .POST('/api/identity/auth/logout', {
-            body: { refreshToken: tokens.refreshToken, allDevices: false },
-          })
-          .catch(() => undefined);
-      }
-    },
-    onSettled: () => {
-      useSession.getState().signOut();
-      queryClient.clear();
-    },
-  });
+  const owner = useQuery({ queryKey: queryKeys.myOwner, queryFn: fetchMyOwner });
+  const data = owner.data;
   return (
-    <Button
-      variant="danger"
-      icon="log-out-outline"
-      title={t('profile.signOut')}
-      onPress={() => signOut.mutate()}
-      loading={signOut.isPending}
-      testID="sign-out"
-    />
+    <Card>
+      <Text variant="label">{t('driver.business.title')}</Text>
+      {owner.error && <Text color={colors.danger}>{errorMessage(owner.error, t)}</Text>}
+      <LinkRow
+        icon="briefcase-outline"
+        title={t('driver.business.profile')}
+        detail={data?.businessName}
+        onPress={() => router.push('/business/profile')}
+        testID="business-profile"
+      />
+      {data && (
+        <LinkRow
+          icon="document-text-outline"
+          title={t('driver.documents.title')}
+          detail={
+            data.missingDocuments.length > 0
+              ? t('driver.vehicles.missing', { count: data.missingDocuments.length })
+              : undefined
+          }
+          onPress={() =>
+            router.push({
+              pathname: '/business/documents',
+              params: { subject: String(DocumentSubject.Owner), subjectId: data.id },
+            })
+          }
+          testID="business-documents"
+        />
+      )}
+      <LinkRow
+        icon="bus-outline"
+        title={t('driver.business.vehicles')}
+        onPress={() => router.push('/business/vehicles')}
+        testID="business-vehicles"
+      />
+      <LinkRow
+        icon="people-outline"
+        title={t('driver.business.drivers')}
+        onPress={() => router.push('/business/drivers')}
+        testID="business-drivers"
+      />
+      <LinkRow
+        icon="card-outline"
+        title={t('driver.business.bank')}
+        detail={
+          data?.bankAccount
+            ? `${data.bankAccount.bankName} ···${data.bankAccount.accountNumber.slice(-4)}`
+            : t('driver.onboarding.bankMissing')
+        }
+        onPress={() => router.push('/business/bank')}
+        testID="business-bank"
+      />
+    </Card>
   );
 }

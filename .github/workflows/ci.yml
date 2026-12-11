@@ -23,4 +23,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm i18n:check
-      - run: pnpm check
+      - run: pnpm turbo run typecheck lint
+      # One app's Jest suite at a time: run side by side (and next to tsc and ESLint) the two suites starve each
+      # other of CPU on the runner and screen tests hit their 20 s timeout.
+      - run: pnpm turbo run test --concurrency=1
