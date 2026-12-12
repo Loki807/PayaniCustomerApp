@@ -5,7 +5,6 @@ import * as Notifications from 'expo-notifications';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
-import type { SessionStore } from './session';
 import type { KeyValueStorage } from './storage';
 
 /** Which app registers: Notification Service sends customer messages only to "customer" devices. */
@@ -121,11 +120,10 @@ export async function unregisterPush({
  * Keeps the device registered while signed in: after sign-in, at start-up and whenever the language changes (pushes
  * are written in the device's language).
  */
-export function usePushRegistration(
-  options: PushOptions & { session: SessionStore; language: string },
-): void {
-  const { api, storage, storageKey, appName, session, language } = options;
-  const signedIn = session((state) => state.status === 'signedIn');
+export function usePushRegistration(options: PushOptions & { signedIn: boolean; language: string }): void {
+  // The caller reads signedIn from its session store. Calling the store hook here, through a parameter not named
+  // use..., lets the React Compiler skip it on later renders, which changes the hook order and crashes the app.
+  const { api, storage, storageKey, appName, signedIn, language } = options;
 
   useEffect(() => {
     if (!signedIn) {

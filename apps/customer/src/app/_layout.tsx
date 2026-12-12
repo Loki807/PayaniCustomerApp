@@ -59,7 +59,8 @@ export default function RootLayout() {
 function AppStack() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  usePushRegistration({ ...pushOptions, session: useSession, language: i18n.language });
+  const signedIn = useSession((state) => state.status === 'signedIn');
+  usePushRegistration({ ...pushOptions, signedIn, language: i18n.language });
   const openPush = useCallback(
     (data: PushData) => {
       const target = pushTarget(data);
