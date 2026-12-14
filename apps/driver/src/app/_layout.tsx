@@ -63,7 +63,7 @@ function AppStack() {
   const { t, i18n } = useTranslation();
   const signedIn = useSession((state) => state.status === 'signedIn');
   const allowed = useSession((state) => state.status === 'signedIn' && canUseDriverApp(state.user));
-  usePushRegistration({ ...pushOptions, session: useSession, language: i18n.language });
+  usePushRegistration({ ...pushOptions, signedIn, language: i18n.language });
   return (
     <Stack
       screenOptions={{
