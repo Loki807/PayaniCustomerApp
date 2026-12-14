@@ -1,0 +1,124 @@
+name: Android APKs (GitHub Releases)
+
+# Builds installable Android APKs of the customer app and the driver app on GitHub's runners (no Expo account or
+# EAS needed) and attaches them to a GitHub Release, so anyone can download and install them on an Android phone.
+#
+#   - Run it by hand: Actions tab > "Android APKs (GitHub Releases)" > Run workflow. It makes a release named
+#     "apps-<run number>" with both APKs.
+#   - Or push a tag such as v1.0.0: the release takes the tag's name.
+#   - On a pull request that changes this file it only builds (to prove the build still works) and keeps the APKs
+#     as a workflow artifact for 7 days; it publishes no release.
+#
+# Settings (Settings > Secrets and variables > Actions):
+#   - Variable EXPO_PUBLIC_API_URL: the public HTTPS address of the API gateway, for example https://api.payani.lk.
+#     Required for a release: without it the apps would call http://localhost:5100 on the phone and find nothing.
+#   - Secret GOOGLE_MAPS_ANDROID_API_KEY (optional): the customer app's live-tracking map is blank without it.
+#
+# The APKs are signed with the debug key that Expo's Android template generates, which is fine for testing and
+# sideloading but not for Google Play (use `eas build --profile production` for store builds).
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths: ['.github/workflows/android-apk.yml']
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.app }} APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [customer, driver]
+    env:
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+      GOOGLE_MAPS_ANDROID_API_KEY: ${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}
+      # No Expo account here: never ask the Expo API for anything.
+      EXPO_OFFLINE: '1'
+      EXPO_NO_TELEMETRY: '1'
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: API address is set (required for a release)
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$EXPO_PUBLIC_API_URL" ]; then
+            echo "::error::Set the repository variable EXPO_PUBLIC_API_URL to the API gateway's public HTTPS address (Settings > Secrets and variables > Actions > Variables)."
+            exit 1
+          fi
+          case "$EXPO_PUBLIC_API_URL" in
+            https://*) ;;
+            *) echo "::error::EXPO_PUBLIC_API_URL must start with https:// (Android release builds refuse plain http)."; exit 1 ;;
+          esac
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the native Android project
+        working-directory: apps/${{ matrix.app }}
+        run: npx expo prebuild --platform android --clean --no-install
+      - name: Build the release APK
+        working-directory: apps/${{ matrix.app }}/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp apps/${{ matrix.app }}/android/app/build/outputs/apk/release/app-release.apk "out/payani-${{ matrix.app }}.apk"
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payani-${{ matrix.app }}-apk
+          path: out/payani-${{ matrix.app }}.apk
+          retention-days: 7
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: payani-*-apk
+          merge-multiple: true
+          path: out
+      - name: Create the release with both APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API_URL: ${{ vars.EXPO_PUBLIC_API_URL }}
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            tag="${{ github.ref_name }}"
+          else
+            tag="apps-${{ github.run_number }}"
+          fi
+          notes="Android test builds of the Payani apps from commit ${GITHUB_SHA::7}.
+
+          - **payani-customer.apk**: the customer app (book buses, vans and hires).
+          - **payani-driver.apk**: the driver and owner app.
+
+          They talk to the API at ${API_URL}. To install, open the APK on an Android phone and allow installing from this source. Signed with a test key, not for Google Play."
+          gh release create "$tag" out/*.apk \
+            --repo "${{ github.repository }}" \
+            --target "${GITHUB_SHA}" \
+            --title "Payani apps ${tag}" \
+            --notes "$notes"

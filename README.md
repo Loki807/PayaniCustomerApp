@@ -192,6 +192,20 @@ and webhook endpoints are left out of the client; customer, owner and driver end
 add nothing to the app bundles). Live tracking uses the SignalR hub `/hubs/tracking` through the gateway
 (`watchTrip` in `packages/api`).
 
+## Test APKs on GitHub Releases (no Expo account)
+
+`.github/workflows/android-apk.yml` builds the customer and driver apps as Android APKs on GitHub's runners and
+publishes them as a GitHub Release that anyone with access can download and install.
+
+1. Put the backend somewhere public with HTTPS, then set the repository variable `EXPO_PUBLIC_API_URL` to the
+   gateway address (Settings > Secrets and variables > Actions > Variables), for example `https://api.payani.lk`.
+   Optional: the secret `GOOGLE_MAPS_ANDROID_API_KEY` for the customer app's live map.
+2. Actions > **Android APKs (GitHub Releases)** > **Run workflow** (or push a tag such as `v1.0.0`).
+3. After about 20 minutes the release `apps-<number>` (or the tag's name) on the Releases page has
+   `payani-customer.apk` and `payani-driver.apk`.
+
+The APKs are signed with a test key: good for sideloading, not for Google Play (use EAS production builds for that).
+
 ## Builds (EAS)
 
 `apps/customer/eas.json` and `apps/driver/eas.json` have three profiles:
